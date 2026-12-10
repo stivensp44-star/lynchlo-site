@@ -55,7 +55,7 @@ Revision rounds: 2 · Content due from client: TODO(client)
 - Repo: github.com/stivensp44-star/lynchlo-site (private). Push to `main` = Cloudflare Pages auto-updates the preview (no build command, output folder `site`). Built files are committed: run content/build.py, then commit site/. · build helper: content/build.py regenerates site/*.html
 - Preview: Cloudflare Pages project `lynchlo-site` → https://lynchlo-site.pages.dev (noindex via site/_headers on *.pages.dev only). Old direct-upload project `lynchlo-preview` is retired.
 - Domain: lynchlocharityfoundation.org · Registrar: Cloudflare (owner: Linda) · Expires: 2029-12-09
-- DNS host: Cloudflare · zero records as of 2026-12-10
+- DNS host: Cloudflare · records (Dec 10, 2026): @ CNAME lynchlo-site.pages.dev (proxied), www CNAME lynchlo-site.pages.dev (proxied). No MX yet.
 - Email on domain: none
 - Form: Web3Forms → recipient TODO(client) email (key placeholder {{WEB3FORMS_ACCESS_KEY}})
 - RULE from Stivo: nothing goes live before Linda approves the preview.
@@ -68,12 +68,12 @@ Revision rounds: 2 · Content due from client: TODO(client)
 - Deploy (Hostinger): push to `main` (the GitHub Action publishes `site/` to the `hostinger` branch) · manual fallback in 05-deploy-hostinger.md
 
 ## 8. STATUS
-- Phase: 4 — Preview (waiting on Linda's review and content)
+- Phase: 5 — LIVE at https://lynchlocharityfoundation.org (Dec 10, 2026, after Linda approved the preview). Still waiting on some of her content (below).
 - Done: 3-page site built over 7+ rounds (particle portrait hero, photo mosaic + lightbox, Lynchlo TV, glass cards, accordion, split Get involved hero; latest: no Home nav item, moon orbits the heart, bigger hero). QA screenshots clean.
 - Preview (auto-updating): https://lynchlo-site.pages.dev — Cloudflare Pages project `lynchlo-site` in Linda's account, Git-connected to this repo. Every push to `main` redeploys it in about a minute. No build command, output folder `site`. Noindex on *.pages.dev via site/_headers.
 - Browser note: Stivo's Chrome "Browser 2" is signed in to Cloudflare (Browser 1 is not).
 - Retired: old direct-upload project `lynchlo-preview` (https://lynchlo-preview.pages.dev) is stale, no longer updated. Don't send it to Linda.
-- RULE: nothing goes live on lynchlocharityfoundation.org (no custom domain, no DNS) until Linda approves the preview.
+- LIVE (Dec 10, 2026): Pages project `lynchlo-site` custom domains lynchlocharityfoundation.org + www (both CNAME → lynchlo-site.pages.dev, proxied). Redirect Rule "Redirect from WWW to root" (301, keeps query string) makes the bare domain the one address. AI Crawl Control: no crawler blocked, Bot Preference Sync OFF, AI Labyrinth OFF, Bot fight mode OFF (checked Dec 10). Pushes to `main` now update the live site.
 - Waiting on Linda: email for forms (Web3Forms key), donation method, original logo file, Facebook/Instagram URLs, nonprofit/tax status, where they work (cities/countries), founder bio/message, confirm Nigerian numbers (+234), more Lynchlo TV videos.
 - SEO + AI-ready (Dec 10): every page has title, description, canonical, robots, Open Graph + X share card (site/images/og.jpg, made by tools/og.py), schema.org graph (NGO, founder Person, WebSite, page type, breadcrumbs, FAQPage on Get involved), fuller llms.txt, robots.txt that names AI crawlers, sitemap with lastmod, 404 noindex, no-JS fallback (all tabs and text show without JavaScript). All URLs come from `D` at the top of content/build.py (already the real domain).
 - SEO TODO(client): add Facebook/Instagram URLs (schema sameAs), area served, email, nonprofit status, and the 2 placeholder FAQ answers to the schema in build.py once Linda confirms.
@@ -89,7 +89,7 @@ Revision rounds: 2 · Content due from client: TODO(client)
   8. Test: search.google.com/test/rich-results (home and Get involved) and opengraph.xyz (share card).
   9. Later, once Linda gives an address/service area: Google Business Profile (business.google.com) for Maps and local search.
   Note: if the site starts targeting EU/UK visitors, a cookie consent banner would be needed for GA; not needed for now (confirm with Linda where visitors come from).
-- Next: Linda reviews preview → fill her content → Stivo's yes → connect the real domain.
+- Next: Linda's Google setup (steps 2-9 above; step 1 done), Web3Forms key (forms show a 'preview only' note until then), fill her remaining content.
 - Last updated: 2026-12-10
 
 ## 9. Amendments log
@@ -97,4 +97,5 @@ Revision rounds: 2 · Content due from client: TODO(client)
 |---|---|---|---|
 | 2026-12-10 | Project created | — | Stivo |
 | 2026-12-10 | Repo created, Cloudflare Pages `lynchlo-site` connected to `main` (replaces zip uploads) | 2 | Stivo |
+| 2026-12-10 | Went live: custom domain + www→root redirect on Linda's approval | 2 | Stivo |
 | 2026-12-10 | SEO + AI visibility pass (head tags, schema, robots, llms.txt, share image); no copy or design changes | 2 | Stivo |
