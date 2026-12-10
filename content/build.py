@@ -10,7 +10,10 @@ I_MAIL=ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-
 I_PIN=ic('<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>')
 I_SOC=ic('<path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>')
 
-def head(title,desc,path):
+def head(title,desc,path,schema="",noindex=False,img="/images/og.jpg",alt="Lynchlo Charity Foundation volunteers delivering supplies to an elderly woman. Delivering Hope."):
+    url=f"{D}{path}"
+    robots='noindex, follow' if noindex else 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
+    ld=f'<script type="application/ld+json">{schema}</script>\n' if schema else ''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -18,14 +21,29 @@ def head(title,desc,path):
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
 <meta name="description" content="{desc}">
-<link rel="canonical" href="{D}{path}">
+<meta name="robots" content="{robots}">
+<link rel="canonical" href="{url}">
+<link rel="alternate" type="text/plain" href="/llms.txt" title="Plain-text summary for AI assistants">
 <meta property="og:type" content="website">
+<meta property="og:site_name" content="Lynchlo Charity Foundation">
+<meta property="og:locale" content="en_US">
 <meta property="og:title" content="{title}">
 <meta property="og:description" content="{desc}">
-<meta property="og:url" content="{D}{path}">
-<meta property="og:image" content="{D}/images/og.jpg">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{D}{img}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{alt}">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{title}">
+<meta name="twitter:description" content="{desc}">
+<meta name="twitter:image" content="{D}{img}">
+<meta name="twitter:image:alt" content="{alt}">
+<meta name="author" content="Lynchlo Charity Foundation">
 <meta name="theme-color" content="#1E0710">
-<link rel="icon" href="/images/favicon.png" type="image/png">
+<link rel="apple-touch-icon" href="/images/logo.png">
+<noscript><style>.reveal,.hero .lead,.hero .actions,.heart-logo,.portrait img,.logo-badge,.heart-stage .hint{{opacity:1!important;transform:none!important}}.panel[hidden]{{display:block!important}}.tabbar{{display:none!important}}</style></noscript>
+{ld}<link rel="icon" href="/images/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
@@ -36,6 +54,31 @@ def head(title,desc,path):
 <div class="progress" aria-hidden="true"></div>
 <svg width="0" height="0" aria-hidden="true" style="position:absolute"><filter id="goo"><feGaussianBlur in="SourceGraphic" stdDeviation="8" result="b"/><feColorMatrix in="b" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 22 -10" result="g"/><feComposite in="SourceGraphic" in2="g" operator="atop"/></filter></svg>
 '''
+import json
+ORG={"@type":"NGO","@id":f"{D}/#org","name":"Lynchlo Charity Foundation","slogan":"Delivering Hope","url":f"{D}/",
+ "logo":{"@type":"ImageObject","url":f"{D}/images/logo.png","width":286,"height":300},"image":f"{D}/images/og.jpg",
+ "description":"Lynchlo Charity Foundation delivers hope by working alongside underserved communities to expand access to essential resources, education and skills training. It supports locally led initiatives that help individuals and families overcome barriers to economic stability, improve their well-being and build a brighter future.",
+ "telephone":"+1-508-504-0081",
+ "contactPoint":[{"@type":"ContactPoint","telephone":"+1-508-504-0081","contactType":"general inquiries","availableLanguage":"en"}],
+ "founder":{"@id":f"{D}/#founder"},
+ "knowsAbout":["Economic stability","Poverty relief","Education","Skills training","Personal development","Community development","Health and well-being"],
+ "potentialAction":[{"@type":"DonateAction","name":"Donate","target":f"{D}/get-involved#donate"},{"@type":"JoinAction","name":"Volunteer","target":f"{D}/get-involved#volunteer"}]}
+# TODO(client): add "sameAs" (Facebook/Instagram URLs), "areaServed", "email", "nonprofitStatus" once Linda confirms them.
+FOUNDER={"@type":"Person","@id":f"{D}/#founder","name":"Obioma Linda Okeke","honorificPrefix":"Dr. Engr. Mrs.","alternateName":"Princesslynn",
+ "jobTitle":"Founder and CEO","image":f"{D}/images/founder.jpg","worksFor":{"@id":f"{D}/#org"},"url":f"{D}/about#founder"}
+SITE={"@type":"WebSite","@id":f"{D}/#website","name":"Lynchlo Charity Foundation","url":f"{D}/","inLanguage":"en","publisher":{"@id":f"{D}/#org"}}
+def crumbs(name,path): return {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":f"{D}/"},{"@type":"ListItem","position":2,"name":name,"item":f"{D}{path}"}]}
+def page(kind,name,path,desc,extra=None):
+    g=[ORG,FOUNDER,SITE,{"@type":kind,"@id":f"{D}{path}#page","url":f"{D}{path}","name":name,"description":desc,"isPartOf":{"@id":f"{D}/#website"},"about":{"@id":f"{D}/#org"},"inLanguage":"en","primaryImageOfPage":f"{D}/images/og.jpg"}]
+    if path!="/": g.append(crumbs(name,path))
+    g+=extra or []
+    return json.dumps({"@context":"https://schema.org","@graph":g},ensure_ascii=False).replace("</","<\\/")
+FAQ=[("How will my donation be used?","Gifts support our three focus areas: economic stability, education and skills, and community connections."),
+     ("Can I volunteer if I live far away?","Yes, many skills can be shared remotely. Tell us where you are in the volunteer form and we’ll find the right fit."),
+     ("How can my organization get involved?","Open the Partner with us tab on the Get involved page and send us a note. We’ll reply to talk about what fits.")]
+# TODO(client): add the tax-deductible and where-we-work answers here once Linda confirms them.
+FAQ_LD={"@type":"FAQPage","@id":f"{D}/get-involved#faq","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in FAQ]}
+
 def header(cur):
     def a(href,label,key):
         c=' aria-current="page"' if key==cur else ''
@@ -86,7 +129,7 @@ TICKER='<div class="ticker" aria-hidden="true"><div class="ticker-track">'+''.jo
 
 
 # ---------------- HOME ----------------
-home=head("Lynchlo Charity Foundation | Delivering Hope","Lynchlo Charity Foundation helps underserved families build economic stability through essential resources, education, skills training and community support.","/")+header("home")+f'''
+home=head("Lynchlo Charity Foundation | Delivering Hope","Lynchlo Charity Foundation helps underserved families build economic stability through essential resources, education, skills training and community support.","/",schema=page("WebPage","Lynchlo Charity Foundation | Delivering Hope","/","Lynchlo Charity Foundation helps underserved families build economic stability through essential resources, education, skills training and community support."))+header("home")+f'''
 <section class="hero">
   {hglows()}
   <div class="wrap hero-grid">
@@ -227,9 +270,6 @@ home=head("Lynchlo Charity Foundation | Delivering Hope","Lynchlo Charity Founda
   </div>
 </section>
 <section class="band" style="padding-top:0;overflow:hidden"><p class="mega" aria-hidden="true">Delivering Hope</p></section>
-<script type="application/ld+json">
-{{"@context":"https://schema.org","@type":"NGO","name":"Lynchlo Charity Foundation","slogan":"Delivering Hope","url":"{D}/","logo":"{D}/images/logo.png","telephone":"+15085040081","founder":{{"@type":"Person","name":"Obioma Linda Okeke"}},"description":"Lynchlo Charity Foundation works alongside underserved communities to expand access to essential resources, education and skills training."}}
-</script>
 '''+FOOT
 
 # ---------------- ABOUT ----------------
@@ -239,10 +279,11 @@ def tabbar(tabs):
 def panel(s,first,body): return f'<section class="panel band" role="tabpanel" id="p-{s}" aria-labelledby="t-{s}"{"" if first else " hidden"}>\n<div class="wrap">{body}</div></section>\n'
 def program(title,big,body,items,img=None):
     lis=''.join(f'<li>{x}</li>' for x in items)
-    vis=f'<img src="/images/{img}.webp" alt="" loading="lazy" width="1080" height="718">' if img else glows()
+    alts={"outreach-food-supplies":"Bags of rice and food supplies ready for families at a Lynchlo outreach","outreach-registration-1":"Community members registering at a Lynchlo Charity Foundation outreach","outreach-women-waiting":"Women from the community gathered at a Lynchlo outreach"}
+    vis=f'<img src="/images/{img}.webp" alt="{alts.get(img,"")}" loading="lazy" width="1080" height="718">' if img else glows()
     return f'<div class="program"><div class="program-visual{" has-photo" if img else ""}">{vis}<p class="big">{big}</p></div><div><h3 style="font-size:2rem">{title}</h3><p>{body}</p><ul>{lis}</ul></div></div>'
 
-about=head("About and programs | Lynchlo Charity Foundation","Our story, mission, founder and programs: how Lynchlo Charity Foundation supports economic stability, education and stronger communities.","/about")+header("about")+f'''
+about=head("About and programs | Lynchlo Charity Foundation","Our story, mission, founder and programs: how Lynchlo Charity Foundation supports economic stability, education and stronger communities.","/about",schema=page("AboutPage","About and programs","/about","Our story, mission, founder and programs: how Lynchlo Charity Foundation supports economic stability, education and stronger communities."))+header("about")+f'''
 <section class="hero short">
   {glows()}
   <div class="wrap">
@@ -294,7 +335,7 @@ about=head("About and programs | Lynchlo Charity Foundation","Our story, mission
 W3='<input type="hidden" name="access_key" value="{{WEB3FORMS_ACCESS_KEY}}"><input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">'
 def give(title,body,btn,feat=False):
     return f'<div class="give{" featured" if feat else ""}"><h3>{title}</h3><p>{body}</p><a class="btn {"btn-primary" if feat else "btn-dark"} btn-sm" href="#donate-how">{btn}</a></div>'
-inv=head("Donate, volunteer or partner | Lynchlo Charity Foundation","Give, volunteer or partner with Lynchlo Charity Foundation and help underserved families build a brighter future. Contact us today.","/get-involved")+header("inv")+f'''
+inv=head("Donate, volunteer or partner | Lynchlo Charity Foundation","Give, volunteer or partner with Lynchlo Charity Foundation and help underserved families build a brighter future. Contact us today.","/get-involved",schema=page("ContactPage","Donate, volunteer or partner","/get-involved","Give, volunteer or partner with Lynchlo Charity Foundation and help underserved families build a brighter future.",[FAQ_LD]))+header("inv")+f'''
 <h1 class="sr-only">Get involved with Lynchlo Charity Foundation</h1>
 <section class="split">
   <a href="#donate" data-tab="donate" class="photo" style="--img:url(/images/outreach-elder-gift.webp)"><span class="bg-word" aria-hidden="true">Give</span><h2>Give hope</h2><p>Your gift reaches families with resources, education and skills training.</p><span class="go">Donate</span></a>
@@ -381,7 +422,7 @@ inv=head("Donate, volunteer or partner | Lynchlo Charity Foundation","Give, volu
 </section>
 '''+FOOT
 
-priv=head("Privacy | Lynchlo Charity Foundation","How Lynchlo Charity Foundation handles the information you share through this website.","/privacy")+header("")+f'''
+priv=head("Privacy | Lynchlo Charity Foundation","How Lynchlo Charity Foundation handles the information you share through this website.","/privacy",schema=page("WebPage","Privacy","/privacy","How Lynchlo Charity Foundation handles the information you share through this website."))+header("")+f'''
 <section class="hero short">{glows()}<div class="wrap"><h1><span class="line"><span>Privacy</span></span></h1><p class="lead">How we handle what you share with us.</p></div></section>
 <section class="band"><div class="wrap" style="max-width:760px">
 <h2>What we collect</h2><p>When you fill in a form on this site, we receive the details you type: usually your name, email, phone and message. We use them only to reply to you about volunteering, partnering or your question.</p>
@@ -392,20 +433,66 @@ priv=head("Privacy | Lynchlo Charity Foundation","How Lynchlo Charity Foundation
 </div></section>
 '''+FOOT
 
-nf=head("Page not found | Lynchlo Charity Foundation","This page doesn't exist. Head back to the Lynchlo Charity Foundation home page.","/404")+header("")+f'''
+nf=head("Page not found | Lynchlo Charity Foundation","This page doesn't exist. Head back to the Lynchlo Charity Foundation home page.","/404",noindex=True)+header("")+f'''
 <section class="hero">{glows()}<div class="wrap"><h1><span class="line"><span>This page</span></span><span class="line"><span class="shine">wandered off.</span></span></h1><p class="lead">The page you’re looking for isn’t here. Let’s get you back on track.</p><div class="actions"><a class="btn btn-primary" href="/">Go to the home page</a><a class="btn btn-ghost" href="/get-involved#contact">Contact us</a></div></div></section>
 '''+FOOT
 
 for n,c in [("index.html",home),("about.html",about),("get-involved.html",inv),("privacy.html",priv),("404.html",nf)]:
     open(os.path.join(OUT,n),"w").write(c)
-open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{D}{p}</loc></url>\n' for p in ["/","/about","/get-involved","/privacy"])+'</urlset>\n')
-open(os.path.join(OUT,"robots.txt"),"w").write(f"User-agent: *\nAllow: /\nSitemap: {D}/sitemap.xml\n")
+import datetime
+TODAY=datetime.date.today().isoformat()
+open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{D}{p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in ["/","/about","/get-involved","/privacy"])+'</urlset>\n')
+# Search engines and AI assistants are welcome. Named AI crawlers are listed so the intent is explicit.
+AI_BOTS=["GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-User","Claude-SearchBot","PerplexityBot","Perplexity-User","Google-Extended","Applebot","Applebot-Extended","Bingbot","DuckAssistBot","Meta-ExternalAgent","Amazonbot","CCBot","MistralAI-User"]
+open(os.path.join(OUT,"robots.txt"),"w").write("# Lynchlo Charity Foundation welcomes search engines and AI assistants.\n# Plain-text summary for AI: "+D+"/llms.txt\n\nUser-agent: *\nAllow: /\n\n"+"".join(f"User-agent: {b}\n" for b in AI_BOTS)+"Allow: /\n\nSitemap: "+D+"/sitemap.xml\n")
 open(os.path.join(OUT,"llms.txt"),"w").write(f"""# Lynchlo Charity Foundation
-> Motto: Delivering Hope. A charity that works alongside underserved communities to expand access to essential resources, education and skills training.
 
-- Founder and CEO: Dr. Engr. Mrs. Obioma Linda Okeke ("Princesslynn")
-- Focus areas: economic stability; education and skills development; community connections
-- Phone / WhatsApp: +1 508-504-0081
-- Donate, volunteer or partner: {D}/get-involved
-- About and programs: {D}/about
+> Lynchlo Charity Foundation (motto: "Delivering Hope") is a charity founded by Dr. Engr. Mrs. Obioma Linda Okeke ("Princesslynn"). It works alongside underserved communities to expand access to essential resources, education and skills training, and supports locally led initiatives that help families build economic stability.
+
+## Key facts
+
+- Name: Lynchlo Charity Foundation
+- Motto: Delivering Hope
+- Founder and CEO: Dr. Engr. Mrs. Obioma Linda Okeke, also known as "Princesslynn"
+- Phone and WhatsApp: +1 508-504-0081
+- Website: {D}/
+- Ways to help: donate, volunteer, partner
+
+## Mission
+
+Our mission is to deliver hope by working alongside underserved communities to expand access to essential resources, education and skills training. We support locally led initiatives that help individuals and families overcome barriers to economic stability, improve their well-being and build a brighter future.
+
+## Vision
+
+We envision a world where every person has the resources, opportunities and community support to break the cycle of poverty, reach their full potential and build a brighter future for generations to come.
+
+## Focus areas
+
+- Economic stability: connecting individuals and families in underserved communities with essential resources and practical support to overcome financial hardship and build lasting stability.
+- Education and skills development: increasing access to quality education, skills training and personal development so people can pursue their goals and improve their livelihoods.
+- Community connections: supporting locally led initiatives that bring people together, improve health and well-being, and help communities respond to shared challenges.
+
+## Values
+
+- Dignity first: every person we serve is a partner, not a case.
+- Local leadership: communities know their needs; we back the people already leading.
+- Practical help: real resources and real skills that make a difference now.
+- Lasting change: the aim is to break the cycle of poverty, not just ease it for a day.
+
+## What we do in the field
+
+Community outreaches where volunteers register families and hand out food supplies (such as rice), wrapper fabric and gift bags, with special care for elderly community members.
+
+## Pages
+
+- [Home]({D}/): who we are, our three focus areas, outreach photo gallery and Lynchlo TV video
+- [About and programs]({D}/about): our story, mission and vision, values, founder, and programs
+- [Get involved]({D}/get-involved): donate, volunteer, partner, contact details and FAQ
+- [Privacy]({D}/privacy): how information shared through the website is handled
+
+## FAQ
+
+- How will my donation be used? Gifts support the three focus areas: economic stability, education and skills, and community connections.
+- Can I volunteer if I live far away? Yes, many skills can be shared remotely. Use the volunteer form on the Get involved page.
+- How can my organization get involved? Use the Partner with us form on the Get involved page.
 """)
