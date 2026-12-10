@@ -77,7 +77,18 @@ Revision rounds: 2 · Content due from client: TODO(client)
 - Waiting on Linda: email for forms (Web3Forms key), donation method, original logo file, Facebook/Instagram URLs, nonprofit/tax status, where they work (cities/countries), founder bio/message, confirm Nigerian numbers (+234), more Lynchlo TV videos.
 - SEO + AI-ready (Dec 10): every page has title, description, canonical, robots, Open Graph + X share card (site/images/og.jpg, made by tools/og.py), schema.org graph (NGO, founder Person, WebSite, page type, breadcrumbs, FAQPage on Get involved), fuller llms.txt, robots.txt that names AI crawlers, sitemap with lastmod, 404 noindex, no-JS fallback (all tabs and text show without JavaScript). All URLs come from `D` at the top of content/build.py (already the real domain).
 - SEO TODO(client): add Facebook/Instagram URLs (schema sameAs), area served, email, nonprofit status, and the 2 placeholder FAQ answers to the schema in build.py once Linda confirms.
-- Launch-day SEO steps: (1) in Cloudflare for lynchlocharityfoundation.org, check AI Crawl Control / "Block AI bots" and managed robots.txt are OFF, or AI assistants get blocked; (2) add the site to Google Search Console and Bing Webmaster Tools and submit /sitemap.xml; (3) test a page at search.google.com/test/rich-results and the share card at opengraph.xyz.
+- Google switches (top of content/build.py): `GA_ID` (Google Analytics, empty = off, nothing loads) and `GSC_VERIFY` (only if not using DNS). Turning on GA also swaps in the analytics paragraph on the Privacy page automatically, and site.js then logs form sign-ups (generate_lead), donate clicks and phone/WhatsApp clicks. GA never counts visits on *.pages.dev.
+- LAUNCH DAY: Google setup (after Linda approves and the domain is connected)
+  1. Cloudflare > lynchlocharityfoundation.org > AI Crawl Control / Bots: make sure "Block AI bots" and the managed robots.txt are OFF.
+  2. Linda signs in to Google with the foundation's Gmail and opens search.google.com/search-console > Add property > Domain > lynchlocharityfoundation.org. Pick "Cloudflare" as the provider and approve; Google adds the DNS record itself. (Manual fallback: copy the TXT record into Cloudflare DNS.) Add Stivo as a Full user.
+  3. In Search Console > Sitemaps, submit `sitemap.xml`. Then use URL Inspection on the home page > Request indexing.
+  4. Linda opens analytics.google.com > Create account "Lynchlo Charity Foundation" > property (time zone, USD) > Web stream for https://lynchlocharityfoundation.org. Copy the Measurement ID (G-...). Add Stivo as Administrator.
+  5. Paste the ID into `GA_ID` in content/build.py, run the build, commit and push. Check GA > Reports > Realtime shows your own visit.
+  6. In GA > Admin > Product links, link Search Console.
+  7. Bing: bing.com/webmasters > Import from Google Search Console (covers Bing, Copilot, DuckDuckGo).
+  8. Test: search.google.com/test/rich-results (home and Get involved) and opengraph.xyz (share card).
+  9. Later, once Linda gives an address/service area: Google Business Profile (business.google.com) for Maps and local search.
+  Note: if the site starts targeting EU/UK visitors, a cookie consent banner would be needed for GA; not needed for now (confirm with Linda where visitors come from).
 - Next: Linda reviews preview → fill her content → Stivo's yes → connect the real domain.
 - Last updated: 2026-12-10
 

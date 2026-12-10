@@ -1,6 +1,11 @@
 import sys,os
 OUT=sys.argv[1]
 D="https://lynchlocharityfoundation.org"
+# ---- GOOGLE SWITCHES (launch day) ----
+# Google Analytics: paste Linda's GA4 Measurement ID (looks like G-ABC123XYZ), then rebuild. Empty = no analytics, nothing loads.
+GA_ID=""
+# Search Console: only if NOT verifying by Cloudflare DNS. Paste the content="..." value of Google's HTML-tag method.
+GSC_VERIFY=""
 PHONE_SVG='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
 def ic(p): return f'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
 I_ECON=ic('<path d="M3 20h18"/><path d="M6 16v-5M11 16V8M16 16v-3M21 16V5"/>')
@@ -14,6 +19,10 @@ def head(title,desc,path,schema="",noindex=False,img="/images/og.jpg",alt="Lynch
     url=f"{D}{path}"
     robots='noindex, follow' if noindex else 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
     ld=f'<script type="application/ld+json">{schema}</script>\n' if schema else ''
+    if GSC_VERIFY: ld+=f'<meta name="google-site-verification" content="{GSC_VERIFY}">\n'
+    if GA_ID and not noindex: ld+=f'''<script async src="https://www.googletagmanager.com/gtag/js?id={GA_ID}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){{dataLayer.push(arguments)}}gtag('js',new Date());if(!/\\.pages\\.dev$/.test(location.hostname))gtag('config','{GA_ID}');</script>
+'''
     return f'''<!doctype html>
 <html lang="en">
 <head>
@@ -422,12 +431,14 @@ inv=head("Donate, volunteer or partner | Lynchlo Charity Foundation","Give, volu
 </section>
 '''+FOOT
 
+ANALYTICS_TEXT=('<p>We use Google Analytics to understand how many people visit and which pages help them most. It uses cookies to count visits and records things like the pages viewed, the type of device and the general area (country or city) a visit comes from. It does not tell us who you are, and we never use it for advertising. You can block these cookies in your browser settings or with Google’s opt-out add-on at <a href="https://tools.google.com/dlpage/gaoptout" rel="noopener">tools.google.com/dlpage/gaoptout</a>.</p>'
+  if GA_ID else '<p>This site does not use advertising cookies or tracking.</p>')
 priv=head("Privacy | Lynchlo Charity Foundation","How Lynchlo Charity Foundation handles the information you share through this website.","/privacy",schema=page("WebPage","Privacy","/privacy","How Lynchlo Charity Foundation handles the information you share through this website."))+header("")+f'''
 <section class="hero short">{glows()}<div class="wrap"><h1><span class="line"><span>Privacy</span></span></h1><p class="lead">How we handle what you share with us.</p></div></section>
 <section class="band"><div class="wrap" style="max-width:760px">
 <h2>What we collect</h2><p>When you fill in a form on this site, we receive the details you type: usually your name, email, phone and message. We use them only to reply to you about volunteering, partnering or your question.</p>
 <h2>How forms are sent</h2><p>Our forms are delivered by Web3Forms, which emails your message to the foundation. We don’t sell or share your details with anyone else.</p>
-<h2>Cookies and analytics</h2><p>This site does not use advertising cookies or tracking.</p>
+<h2>Cookies and analytics</h2>{ANALYTICS_TEXT}
 <h2>Your choices</h2><p>To see, change or delete what you’ve sent us, contact us using the details on our <a href="/get-involved#contact">contact page</a>.</p>
 <p>Last updated: December 2026</p>
 </div></section>

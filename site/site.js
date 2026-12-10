@@ -75,6 +75,7 @@ document.querySelectorAll('form[data-web3forms]').forEach(form => {
       const res = await fetch(form.action, { method: 'POST', headers: { Accept: 'application/json' }, body: new FormData(form) });
       const data = await res.json();
       if (!res.ok || !data.success) throw new Error(data.message || 'Send failed');
+      if (window.gtag) gtag('event', 'generate_lead', { form_id: form.closest('[id]') ? form.closest('[id]').id : 'form' });
       form.reset();
       status.textContent = form.dataset.thanks || 'Thank you. We got your message and will reply soon.';
     } catch (err) {
@@ -240,4 +241,12 @@ document.querySelectorAll('.tv').forEach(tv => {
     scr.querySelector('.now b').textContent = b.dataset.title; scr.querySelector('.now span').textContent = b.dataset.desc;
     play(); scr.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth', block: 'center' });
   }));
+});
+
+// Google Analytics events (only if analytics is switched on): donate and contact clicks
+if (window.gtag) document.addEventListener('click', e => {
+  const a = e.target.closest('a'); if (!a) return;
+  const h = a.getAttribute('href') || '';
+  if (h.includes('#donate')) gtag('event', 'donate_click', { link_text: a.textContent.trim().slice(0, 60) });
+  else if (h.startsWith('tel:') || h.includes('wa.me')) gtag('event', 'contact_click', { method: h.startsWith('tel:') ? 'phone' : 'whatsapp' });
 });
