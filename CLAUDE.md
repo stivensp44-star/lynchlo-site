@@ -75,6 +75,9 @@ Revision rounds: 2 · Content due from client: TODO(client)
 - Retired: old direct-upload project `lynchlo-preview` (https://lynchlo-preview.pages.dev) is stale, no longer updated. Don't send it to Linda.
 - RULE: nothing goes live on lynchlocharityfoundation.org (no custom domain, no DNS) until Linda approves the preview.
 - Waiting on Linda: email for forms (Web3Forms key), donation method, original logo file, Facebook/Instagram URLs, nonprofit/tax status, where they work (cities/countries), founder bio/message, confirm Nigerian numbers (+234), more Lynchlo TV videos.
+- SEO + AI-ready (Dec 10): every page has title, description, canonical, robots, Open Graph + X share card (site/images/og.jpg, made by tools/og.py), schema.org graph (NGO, founder Person, WebSite, page type, breadcrumbs, FAQPage on Get involved), fuller llms.txt, robots.txt that names AI crawlers, sitemap with lastmod, 404 noindex, no-JS fallback (all tabs and text show without JavaScript). All URLs come from `D` at the top of content/build.py (already the real domain).
+- SEO TODO(client): add Facebook/Instagram URLs (schema sameAs), area served, email, nonprofit status, and the 2 placeholder FAQ answers to the schema in build.py once Linda confirms.
+- Launch-day SEO steps: (1) in Cloudflare for lynchlocharityfoundation.org, check AI Crawl Control / "Block AI bots" and managed robots.txt are OFF, or AI assistants get blocked; (2) add the site to Google Search Console and Bing Webmaster Tools and submit /sitemap.xml; (3) test a page at search.google.com/test/rich-results and the share card at opengraph.xyz.
 - Next: Linda reviews preview → fill her content → Stivo's yes → connect the real domain.
 - Last updated: 2026-12-10
 
@@ -83,3 +86,4 @@ Revision rounds: 2 · Content due from client: TODO(client)
 |---|---|---|---|
 | 2026-12-10 | Project created | — | Stivo |
 | 2026-12-10 | Repo created, Cloudflare Pages `lynchlo-site` connected to `main` (replaces zip uploads) | 2 | Stivo |
+| 2026-12-10 | SEO + AI visibility pass (head tags, schema, robots, llms.txt, share image); no copy or design changes | 2 | Stivo |
