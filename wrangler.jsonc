@@ -1,0 +1,15 @@
+{
+  // Cloudflare Workers static assets. Only ./site is uploaded.
+  "name": "lynchlo-charity-foundation",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./site",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page"
+  }
+  // After the domain is Active on Cloudflare, add (see 04-deploy-cloudflare.md step 3):
+  // ,"routes": [
+  //   { "pattern": "{{domain}}", "custom_domain": true },
+  //   { "pattern": "www.{{domain}}", "custom_domain": true }
+  // ]
+}
