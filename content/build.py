@@ -442,8 +442,9 @@ for n,c in [("index.html",home),("about.html",about),("get-involved.html",inv),(
 import datetime
 TODAY=datetime.date.today().isoformat()
 open(os.path.join(OUT,"sitemap.xml"),"w").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'+''.join(f'  <url><loc>{D}{p}</loc><lastmod>{TODAY}</lastmod></url>\n' for p in ["/","/about","/get-involved","/privacy"])+'</urlset>\n')
-# Search engines and AI assistants are welcome. Named AI crawlers are listed so the intent is explicit.
-AI_BOTS=["GPTBot","OAI-SearchBot","ChatGPT-User","ClaudeBot","Claude-User","Claude-SearchBot","PerplexityBot","Perplexity-User","Google-Extended","Applebot","Applebot-Extended","Bingbot","DuckAssistBot","Meta-ExternalAgent","Amazonbot","CCBot","MistralAI-User"]
+# Search engines and AI assistants are welcome. "User-agent: *" covers every crawler (including ones without a published name,
+# e.g. DeepSeek, xAI); the named list makes the welcome explicit for the documented AI, search and link-preview bots.
+AI_BOTS=['GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-User', 'Claude-SearchBot', 'anthropic-ai', 'Claude-Web', 'PerplexityBot', 'Perplexity-User', 'Googlebot', 'Google-Extended', 'GoogleOther', 'Google-CloudVertexBot', 'Bingbot', 'BingPreview', 'Applebot', 'Applebot-Extended', 'Meta-ExternalAgent', 'Meta-ExternalFetcher', 'FacebookBot', 'facebookexternalhit', 'Amazonbot', 'MistralAI-User', 'cohere-ai', 'cohere-training-data-crawler', 'YouBot', 'DuckDuckBot', 'DuckAssistBot', 'CCBot', 'Bytespider', 'AI2Bot', 'Diffbot', 'PetalBot', 'Timpibot', 'ImagesiftBot', 'Kangaroo Bot', 'PhindBot', 'iaskspider', 'LinkedInBot', 'Twitterbot', 'WhatsApp']
 open(os.path.join(OUT,"robots.txt"),"w").write("# Lynchlo Charity Foundation welcomes search engines and AI assistants.\n# Plain-text summary for AI: "+D+"/llms.txt\n\nUser-agent: *\nAllow: /\n\n"+"".join(f"User-agent: {b}\n" for b in AI_BOTS)+"Allow: /\n\nSitemap: "+D+"/sitemap.xml\n")
 open(os.path.join(OUT,"llms.txt"),"w").write(f"""# Lynchlo Charity Foundation
 
