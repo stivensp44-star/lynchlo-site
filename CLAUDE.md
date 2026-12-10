@@ -68,13 +68,18 @@ Revision rounds: 2 · Content due from client: TODO(client)
 - Deploy (Hostinger): push to `main` (the GitHub Action publishes `site/` to the `hostinger` branch) · manual fallback in 05-deploy-hostinger.md
 
 ## 8. STATUS
-- Phase: 4 — Preview (waiting on Stivo, then Linda)
-- Done: 3-page site built, QA screenshots clean (no sideways scroll), preview published as private Claude artifact https://claude.ai/artifact/DiuBawg7a6kb6PKgTDbQ9n
-- Next: connect repo to Cloudflare Pages (done once), then Linda's content (yellow placeholders), Web3Forms key, then Cloudflare deploy on Stivo's yes
-- Blocked on: client content
+- Phase: 4 — Preview (waiting on Linda's review and content)
+- Done: 3-page site built over 7+ rounds (particle portrait hero, photo mosaic + lightbox, Lynchlo TV, glass cards, accordion, split Get involved hero; latest: no Home nav item, moon orbits the heart, bigger hero). QA screenshots clean.
+- Preview (auto-updating): https://lynchlo-site.pages.dev — Cloudflare Pages project `lynchlo-site` in Linda's account, Git-connected to this repo. Every push to `main` redeploys it in about a minute. No build command, output folder `site`. Noindex on *.pages.dev via site/_headers.
+- Browser note: Stivo's Chrome "Browser 2" is signed in to Cloudflare (Browser 1 is not).
+- Retired: old direct-upload project `lynchlo-preview` (https://lynchlo-preview.pages.dev) is stale, no longer updated. Don't send it to Linda.
+- RULE: nothing goes live on lynchlocharityfoundation.org (no custom domain, no DNS) until Linda approves the preview.
+- Waiting on Linda: email for forms (Web3Forms key), donation method, original logo file, Facebook/Instagram URLs, nonprofit/tax status, where they work (cities/countries), founder bio/message, confirm Nigerian numbers (+234), more Lynchlo TV videos.
+- Next: Linda reviews preview → fill her content → Stivo's yes → connect the real domain.
 - Last updated: 2026-12-10
 
 ## 9. Amendments log
 | Date | Change | Tier | Approved by |
 |---|---|---|---|
 | 2026-12-10 | Project created | — | Stivo |
+| 2026-12-10 | Repo created, Cloudflare Pages `lynchlo-site` connected to `main` (replaces zip uploads) | 2 | Stivo |
