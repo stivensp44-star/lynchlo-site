@@ -55,7 +55,7 @@ Revision rounds: 2 · Content due from client: TODO(client)
 - Repo: github.com/stivensp44-star/lynchlo-site (private). Push to `main` = Cloudflare Pages auto-updates the preview (no build command, output folder `site`). Built files are committed: run content/build.py, then commit site/. · build helper: content/build.py regenerates site/*.html
 - Preview: Cloudflare Pages project `lynchlo-site` → https://lynchlo-site.pages.dev (noindex via site/_headers on *.pages.dev only). Old direct-upload project `lynchlo-preview` is retired.
 - Domain: lynchlocharityfoundation.org · Registrar: Cloudflare (owner: Linda) · Expires: 2029-12-09
-- DNS host: Cloudflare · records (Dec 10, 2026): @ CNAME lynchlo-site.pages.dev (proxied), www CNAME lynchlo-site.pages.dev (proxied). No MX yet.
+- DNS host: Cloudflare · records: @ CNAME lynchlo-site.pages.dev (proxied), www CNAME lynchlo-site.pages.dev (proxied), @ TXT google-site-verification (Search Console, keep). No MX yet.
 - Email on domain: none
 - Form: Web3Forms → recipient TODO(client) email (key placeholder {{WEB3FORMS_ACCESS_KEY}})
 - RULE from Stivo: nothing goes live before Linda approves the preview.
@@ -89,7 +89,8 @@ Revision rounds: 2 · Content due from client: TODO(client)
   8. Test: search.google.com/test/rich-results (home and Get involved) and opengraph.xyz (share card).
   9. Later, once Linda gives an address/service area: Google Business Profile (business.google.com) for Maps and local search.
   Note: if the site starts targeting EU/UK visitors, a cookie consent banner would be needed for GA; not needed for now (confirm with Linda where visitors come from).
-- Next: Linda's Google setup (steps 2-9 above; step 1 done), Web3Forms key (forms show a 'preview only' note until then), fill her remaining content.
+- Google Search Console (Dec 11, 2026): set up under STIVO's Google account (stivensp44), Domain property sc-domain:lynchlocharityfoundation.org, verified by a TXT record (google-site-verification=…) in Cloudflare DNS: do not delete it. Sitemap submitted (4 pages found); indexing requested for /, /about, /get-involved. Google Analytics skipped for now (GA_ID stays empty); visitor stats come from Cloudflare. Steps 2-3 and 7 can be done from Stivo's account; Linda can be added as a user later.
+- Next: Web3Forms key (forms show a 'preview only' note until then), fill her remaining content.
 - Last updated: 2026-12-10
 
 ## 9. Amendments log
