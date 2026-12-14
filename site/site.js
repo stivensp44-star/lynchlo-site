@@ -250,3 +250,24 @@ if (window.gtag) document.addEventListener('click', e => {
   if (h.includes('#donate')) gtag('event', 'donate_click', { link_text: a.textContent.trim().slice(0, 60) });
   else if (h.startsWith('tel:') || h.includes('wa.me')) gtag('event', 'contact_click', { method: h.startsWith('tel:') ? 'phone' : 'whatsapp' });
 });
+
+// Donate methods: Cash App / Zelle / PayPal "Scan me" popups + copy buttons
+document.querySelectorAll('[data-pay-open]').forEach(btn => {
+  const dlg = document.getElementById(btn.dataset.payOpen); if (!dlg || !dlg.showModal) return;
+  btn.addEventListener('click', e => {
+    e.preventDefault(); dlg.showModal();
+    if (window.gtag) gtag('event', 'donate_method_open', { method: btn.dataset.payOpen.replace('pay-', '') });
+  });
+  dlg.querySelector('.pay-x').addEventListener('click', () => dlg.close());
+  dlg.addEventListener('click', e => { if (e.target === dlg) dlg.close(); });
+});
+document.querySelectorAll('.pay-copy').forEach(b => b.addEventListener('click', async () => {
+  const t = b.dataset.copy;
+  try { await navigator.clipboard.writeText(t); }
+  catch { const r = document.createRange(); r.selectNodeContents(b.previousElementSibling); const s = getSelection(); s.removeAllRanges(); s.addRange(r); document.execCommand('copy'); }
+  b.textContent = 'Copied!'; b.classList.add('done');
+  setTimeout(() => { b.textContent = 'Copy'; b.classList.remove('done'); }, 2000);
+}));
+if (window.gtag) document.addEventListener('click', e => {
+  const a = e.target.closest('a[data-pay]'); if (a) gtag('event', 'donate_click', { method: a.dataset.pay });
+});

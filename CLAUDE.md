@@ -90,8 +90,9 @@ Revision rounds: 2 · Content due from client: TODO(client)
   9. Later, once Linda gives an address/service area: Google Business Profile (business.google.com) for Maps and local search.
   Note: if the site starts targeting EU/UK visitors, a cookie consent banner would be needed for GA; not needed for now (confirm with Linda where visitors come from).
 - Google Search Console (Dec 11, 2026): set up under STIVO's Google account (stivensp44), Domain property sc-domain:lynchlocharityfoundation.org, verified by a TXT record (google-site-verification=…) in Cloudflare DNS: do not delete it. Sitemap submitted (4 pages found); indexing requested for /, /about, /get-involved. Google Analytics skipped for now (GA_ID stays empty); visitor stats come from Cloudflare. Steps 2-3 and 7 can be done from Stivo's account; Linda can be added as a user later.
+- Donate buttons (Dec 14, 2026): DONATION SWITCHES at the top of content/build.py: STRIPE_DONATE_URL (main "Donate by card" button), CASHAPP_TAG (+ optional CASHAPP_QR_IMG), ZELLE_ID (+ ZELLE_QR_IMG from the bank app, ZELLE_NAME), PAYPAL_URL. Each button stays hidden until filled; Cash App and PayPal QR codes are made at build time (QR library vendored in tools/vendor/segno, no install needed). Buttons open a "Scan me" popup with QR, handle and Copy button, in Get involved > Donate > How to give. Accounts must be in the foundation's name.
 - Next: Web3Forms key (forms show a 'preview only' note until then), fill her remaining content.
-- Last updated: 2026-12-10
+- Last updated: 2026-12-14
 
 ## 9. Amendments log
 | Date | Change | Tier | Approved by |
@@ -100,3 +101,4 @@ Revision rounds: 2 · Content due from client: TODO(client)
 | 2026-12-10 | Repo created, Cloudflare Pages `lynchlo-site` connected to `main` (replaces zip uploads) | 2 | Stivo |
 | 2026-12-10 | Went live: custom domain + www→root redirect on Linda's approval | 2 | Stivo |
 | 2026-12-10 | SEO + AI visibility pass (head tags, schema, robots, llms.txt, share image); no copy or design changes | 2 | Stivo |
+| 2026-12-14 | Donate methods: Stripe button + Cash App/Zelle/PayPal "Scan me" popups, hidden until switches filled; no copy changes | 2 | Stivo |
