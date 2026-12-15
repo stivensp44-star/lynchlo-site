@@ -406,7 +406,7 @@ def how_to_give():
     else: card_url,card_key,by=PAYPAL_URL,"paypal-card","PayPal"
     card=""
     if card_url:
-        card=(f'<div class="gp-card"><span class="gp-kicker">Fastest way to give</span>'
+        card=(f'<div class="gp-card reveal" data-tilt><span class="gp-kicker">Fastest way to give</span>'
           f'<h4>Give by card in under a minute</h4>'
           f'<p>Debit or credit card{", Apple Pay or Google Pay" if STRIPE_DONATE_URL else ". No PayPal account needed"}. One-time or monthly.</p>'
           f'<a class="venom gp-cta" href="{_h.escape(card_url.strip())}" target="_blank" rel="noopener" data-pay="{card_key}"><span class="venom-goo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="venom-shine" aria-hidden="true"></span><span class="venom-label">{HEART}Donate by card</span></a>'
@@ -414,9 +414,9 @@ def how_to_give():
           f'<p class="gp-secure">{LOCK}Secure, encrypted checkout by {by}</p></div>')
     side=""
     if ms:
-        side=(f'<div class="gp-side"><span class="gp-kicker">{"Or scan and send" if card else "Scan and send"}</span>'
+        side=(f'<div class="gp-side reveal" style="transition-delay:.12s"><span class="gp-kicker">{"Or scan and send" if card else "Scan and send"}</span>'
           '<div class="pay-grid">'
-          +"".join(f'<a class="pay-btn pb-{x["key"]}" href="#pay-{x["key"]}" data-pay-open="pay-{x["key"]}"><span class="pay-glyph" aria-hidden="true">{x["glyph"]}</span><span class="pay-txt"><b>{x["name"]}</b><small>{QRI}Scan QR</small></span><span class="pay-go" aria-hidden="true">{ARR}</span></a>' for x in ms)
+          +"".join(f'<a class="pay-btn pb-{x["key"]}" style="--i:{n}" data-tilt href="#pay-{x["key"]}" data-pay-open="pay-{x["key"]}"><span class="pay-glyph" aria-hidden="true">{x["glyph"]}</span><span class="pay-txt"><b>{x["name"]}</b><small>{QRI}Scan QR</small></span><span class="pay-go" aria-hidden="true">{ARR}</span></a>' for n,x in enumerate(ms))
           +'</div><p class="gp-note">Every gift goes to Lynchlo Charity Foundation.</p></div>'
           +"".join(pay_modal(x) for x in ms))
     out=f'<div class="give-pro{" solo" if not (card and side) else ""}">{card}{side}</div>' if (card or side) else ""

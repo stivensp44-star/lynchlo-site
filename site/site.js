@@ -256,6 +256,8 @@ document.querySelectorAll('[data-pay-open]').forEach(btn => {
   const dlg = document.getElementById(btn.dataset.payOpen); if (!dlg || !dlg.showModal) return;
   btn.addEventListener('click', e => {
     e.preventDefault(); dlg.showModal();
+    const r = dlg.getBoundingClientRect(), b = btn.getBoundingClientRect();
+    dlg.style.transformOrigin = `${b.left + b.width / 2 - r.left}px ${b.top + b.height / 2 - r.top}px`; // grow from the tile that opened it
     if (window.gtag) gtag('event', 'donate_method_open', { method: btn.dataset.payOpen.replace('pay-', '') });
   });
   dlg.querySelector('.pay-x').addEventListener('click', () => dlg.close());
