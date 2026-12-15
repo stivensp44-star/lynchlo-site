@@ -392,21 +392,45 @@ def pay_modal(x):
         f'<div class="pay-top"><span class="pay-glyph" aria-hidden="true">{x["glyph"]}</span><div><p class="pay-kicker">Give with</p><h3 id="pay-{k}-t">{x["name"]}</h3></div></div>'
         f'{scan}{copy}<p class="pay-how">{x["how"]}</p>{opn}'
         f'<p class="pay-note">Every gift goes to Lynchlo Charity Foundation. Thank you for delivering hope.</p></div></dialog>')
+LOCK='<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>'
+QRI='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg>'
+ARR='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+# Card acceptance marks (simplified, for "we accept" display)
+CARDS=('<span class="cb cb-visa" title="Visa" aria-label="Visa">VISA</span>'
+ '<span class="cb cb-mc" title="Mastercard" aria-label="Mastercard"><i></i><i></i></span>'
+ '<span class="cb cb-amex" title="American Express" aria-label="American Express">AMEX</span>'
+ '<span class="cb cb-disc" title="Discover" aria-label="Discover">DISC<b></b>VER</span>')
 def how_to_give():
     ms=pay_methods(); out=""
-    card_url,card_by,card_key=(STRIPE_DONATE_URL,"Card, Apple Pay or Google Pay. Secure checkout by Stripe.","stripe") if STRIPE_DONATE_URL else (PAYPAL_URL,"Debit or credit card, no PayPal account needed. Secure checkout by PayPal.","paypal-card")
+    if STRIPE_DONATE_URL: card_url,card_key,by=STRIPE_DONATE_URL,"stripe","Stripe"
+    else: card_url,card_key,by=PAYPAL_URL,"paypal-card","PayPal"
+    card=""
     if card_url:
-        out+=f'<div class="pay-main"><a class="btn btn-primary beat" href="{_h.escape(card_url.strip())}" target="_blank" rel="noopener" data-pay="{card_key}">{HEART}Donate by card</a><span>{card_by}</span></div>'
+        card=(f'<div class="gp-card reveal" data-tilt><span class="gp-kicker">Fastest way to give</span>'
+          f'<h4>Give by card in under a minute</h4>'
+          f'<p>Debit or credit card{", Apple Pay or Google Pay" if STRIPE_DONATE_URL else ". No PayPal account needed"}. One-time or monthly.</p>'
+          f'<a class="venom gp-cta" href="{_h.escape(card_url.strip())}" target="_blank" rel="noopener" data-pay="{card_key}"><span class="venom-goo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="venom-shine" aria-hidden="true"></span><span class="venom-label">{HEART}Donate by card</span></a>'
+          f'<div class="gp-brands">{CARDS}</div>'
+          f'<p class="gp-secure">{LOCK}Secure, encrypted checkout by {by}</p></div>')
+    side=""
     if ms:
-        out+=f'<p class="pay-or">{"Or scan and send from your phone" if card_url else "Scan and send from your phone"}</p><div class="pay-grid">'
-        out+="".join(f'<a class="pay-btn pb-{x["key"]}" href="#pay-{x["key"]}" data-pay-open="pay-{x["key"]}"><span class="pay-glyph" aria-hidden="true">{x["glyph"]}</span><span class="pay-txt"><b>{x["name"]}</b><small>Tap for QR code</small></span></a>' for x in ms)
-        out+="</div>"+"".join(pay_modal(x) for x in ms)
+        side=(f'<div class="gp-side reveal" style="transition-delay:.12s"><span class="gp-kicker">{"Or scan and send" if card else "Scan and send"}</span>'
+          '<div class="pay-grid">'
+          +"".join(f'<a class="pay-btn pb-{x["key"]}" style="--i:{n}" data-tilt href="#pay-{x["key"]}" data-pay-open="pay-{x["key"]}"><span class="pay-glyph" aria-hidden="true">{x["glyph"]}</span><span class="pay-txt"><b>{x["name"]}</b><small>{QRI}Scan QR</small></span><span class="pay-go" aria-hidden="true">{ARR}</span></a>' for n,x in enumerate(ms))
+          +'</div><p class="gp-note">Every gift goes to Lynchlo Charity Foundation.</p></div>'
+          +"".join(pay_modal(x) for x in ms))
+    out=f'<div class="give-pro{" solo" if not (card and side) else ""}">{card}{side}</div>' if (card or side) else ""
     if not out:
         out='<p><span class="ph">Secure donation link coming soon (PayPal, Zelle, Stripe or bank transfer, to confirm with Linda).</span></p>'
     return out
 PAY_ON=bool(STRIPE_DONATE_URL or pay_methods())
+GIVE_N=[0]
 def give(title,body,btn,feat=False):
-    return f'<div class="give{" featured" if feat else ""}"><h3>{title}</h3><p>{body}</p><a class="btn {"btn-primary" if feat else "btn-dark"} btn-sm" href="#donate-how">{btn}</a></div>'
+    i=GIVE_N[0]; GIVE_N[0]+=1
+    arrow='<svg class="gv-arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+    cta=(f'<a class="venom gv-cta" href="#donate-how"><span class="venom-goo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="venom-shine" aria-hidden="true"></span><span class="venom-label">{HEART}{btn}</span></a>' if feat
+         else f'<a class="btn btn-dark btn-sm btn-orbit gv-btn" href="#donate-how">{btn}{arrow}</a>')
+    return f'<div class="give{" featured" if feat else ""} reveal" data-tilt style="transition-delay:{i*.08:.2f}s"><h3>{title}</h3><p>{body}</p>{cta}</div>'
 inv=head("Donate, volunteer or partner | Lynchlo Charity Foundation","Give, volunteer or partner with Lynchlo Charity Foundation and help underserved families build a brighter future. Contact us today.","/get-involved",schema=page("ContactPage","Donate, volunteer or partner","/get-involved","Give, volunteer or partner with Lynchlo Charity Foundation and help underserved families build a brighter future.",[FAQ_LD]))+header("inv")+f'''
 <h1 class="sr-only">Get involved with Lynchlo Charity Foundation</h1>
 <section class="split">
@@ -423,8 +447,7 @@ inv=head("Donate, volunteer or partner | Lynchlo Charity Foundation","Give, volu
 </div>
 <div id="donate-how" class="quote-card">{glows()}<h3>How to give</h3>
   {how_to_give()}
-  <p>{"Prefer to talk first? Call" if PAY_ON else "In the meantime, call"} or WhatsApp us at <a href="tel:+15085040081" style="color:#fff">+1 508-504-0081</a> and we’ll help you give.</p>
-  <p style="font-size:.95rem"><span class="ph">Tax-deductible status to confirm before launch.</span></p>
+  <p class="gp-talk">{"Prefer to talk first? Call" if PAY_ON else "In the meantime, call"} or WhatsApp us at <a href="tel:+15085040081" style="color:#fff">+1 508-504-0081</a> and we’ll help you give.</p>
 </div>''')+panel("volunteer",False,f'''
 <div class="two-col">
   <div><h2>Join our volunteers</h2><p style="font-size:1.15rem">Be the change. Whether you have an hour a month or a skill to share, there is a place for you.</p>
