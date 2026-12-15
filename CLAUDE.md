@@ -97,7 +97,7 @@ Revision rounds: 2 (used: 7+ rounds before launch) · Content due from client: T
 ## 8. STATUS
 - Phase: 7 — LIVE and in care. Live since Dec 10, 2026 after Linda approved the preview. Lock zone set Dec 15, 2026.
 - Live and working:
-  - Site: 3 pages + Privacy + 404, all effects (particle portrait hero, mosaic + lightbox, Lynchlo TV, glass cards, accordion, split hero). Built over 7+ rounds.
+  - Site: 3 pages + Privacy + 404, all effects (particle portrait hero (no "Scroll" hint since Dec 15), mosaic + lightbox, Lynchlo TV, glass cards, accordion, split hero). Built over 7+ rounds.
   - Google Analytics GA4 `G-FE3VJ3NPXS` (PR 7), account "Lynchlo Charity Foundation" under Stivo's Google account. Not counted on *.pages.dev. (Tag Manager container GTM-P6F3HWJ3 exists; not used.)
   - Search Console: Domain property sc-domain:lynchlocharityfoundation.org under Stivo's Google account, verified by DNS TXT (keep it). Sitemap submitted (4 pages), indexing requested for /, /about, /get-involved.
   - SEO + AI-ready: titles, descriptions, canonicals, Open Graph + X card (site/images/og.jpg via tools/og.py), schema.org graph (NGO, founder, FAQPage), llms.txt, robots.txt naming AI crawlers, sitemap, no-JS fallback.
@@ -122,3 +122,4 @@ Revision rounds: 2 (used: 7+ rounds before launch) · Content due from client: T
 | 2026-12-15 | Google Analytics turned on (GA_ID set) | 2 | Stivo |
 | 2026-12-15 | Premium donate block + give-card effects (PR 10); removed "tax-deductible to confirm" placeholder line from donate card | 2 | Stivo |
 | 2026-12-15 | Lock zone set: rewrote §1–§3 for the live site, hash-locked build.py, built pages, CSS/JS, robots/llms/_headers and all images (`lock --update`); STATUS, hosting and commands brought up to date | 1 | Stivo |
+| 2026-12-15 | Removed the "Scroll" hint (label + gold line) from the home hero; build.py + index.html re-locked | 1 | Stivo |

@@ -173,7 +173,6 @@ home=head("Lynchlo Charity Foundation | Delivering Hope","Lynchlo Charity Founda
       <p class="portrait-tag">Dr. Engr. Mrs. Obioma Linda Okeke<span>Founder and CEO</span></p>
     </div>
   </div>
-  <div class="scroll-cue" aria-hidden="true">Scroll<i></i></div>
 </section>
 {TICKER}
 
