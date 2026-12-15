@@ -16,7 +16,7 @@ ZELLE_ID=""            # Email or US mobile number enrolled in Zelle, e.g. "dona
 ZELLE_QR_IMG=""        # Zelle QR picture from the foundation's bank app (Zelle > Receive > QR code), copied into site/images/ (e.g. "/images/qr-zelle.png").
                        # Zelle QRs can only come from the bank app. Without one, the Zelle popup shows the email/phone with a Copy button.
 ZELLE_NAME="Lynchlo Charity Foundation"  # Name donors should see in their bank app before they send.
-PAYPAL_URL=""          # PayPal donate link or paypal.me link, e.g. "https://www.paypal.com/donate/?hosted_button_id=XXXX". QR made automatically.
+PAYPAL_URL="https://www.paypal.com/donate/?hosted_button_id=VRNW9PQ6EATRS"          # PayPal donate link or paypal.me link, e.g. "https://www.paypal.com/donate/?hosted_button_id=XXXX". QR made automatically.
 PHONE_SVG='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
 def ic(p): return f'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
 I_ECON=ic('<path d="M3 20h18"/><path d="M6 16v-5M11 16V8M16 16v-3M21 16V5"/>')
