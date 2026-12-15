@@ -424,8 +424,13 @@ def how_to_give():
         out='<p><span class="ph">Secure donation link coming soon (PayPal, Zelle, Stripe or bank transfer, to confirm with Linda).</span></p>'
     return out
 PAY_ON=bool(STRIPE_DONATE_URL or pay_methods())
+GIVE_N=[0]
 def give(title,body,btn,feat=False):
-    return f'<div class="give{" featured" if feat else ""}"><h3>{title}</h3><p>{body}</p><a class="btn {"btn-primary" if feat else "btn-dark"} btn-sm" href="#donate-how">{btn}</a></div>'
+    i=GIVE_N[0]; GIVE_N[0]+=1
+    arrow='<svg class="gv-arr" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+    cta=(f'<a class="venom gv-cta" href="#donate-how"><span class="venom-goo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="venom-shine" aria-hidden="true"></span><span class="venom-label">{HEART}{btn}</span></a>' if feat
+         else f'<a class="btn btn-dark btn-sm btn-orbit gv-btn" href="#donate-how">{btn}{arrow}</a>')
+    return f'<div class="give{" featured" if feat else ""} reveal" data-tilt style="transition-delay:{i*.08:.2f}s"><h3>{title}</h3><p>{body}</p>{cta}</div>'
 inv=head("Donate, volunteer or partner | Lynchlo Charity Foundation","Give, volunteer or partner with Lynchlo Charity Foundation and help underserved families build a brighter future. Contact us today.","/get-involved",schema=page("ContactPage","Donate, volunteer or partner","/get-involved","Give, volunteer or partner with Lynchlo Charity Foundation and help underserved families build a brighter future.",[FAQ_LD]))+header("inv")+f'''
 <h1 class="sr-only">Get involved with Lynchlo Charity Foundation</h1>
 <section class="split">

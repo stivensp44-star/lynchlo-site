@@ -660,3 +660,18 @@ footer a{display:inline-block;min-height:32px;padding:4px 0}
   .pay-modal[open]{animation:payGrow .45s var(--ease)}
   @keyframes payGrow{from{opacity:0;transform:scale(.4)}}
 }
+/* give cards: tilt + spotlight, featured glow edge, live buttons */
+.give{position:relative;overflow:hidden;transition:transform .5s var(--ease),box-shadow .4s,opacity 1s ease}
+.give>*{position:relative;z-index:1}
+.give::before{content:"";position:absolute;inset:0;border-radius:inherit;background:radial-gradient(360px circle at var(--sx,50%) var(--sy,0%),rgba(224,52,75,.12),transparent 60%);opacity:0;transition:opacity .4s;pointer-events:none}
+.give.featured::before{background:radial-gradient(380px circle at var(--sx,50%) var(--sy,0%),rgba(255,122,107,.3),transparent 60%)}
+.give:hover::before{opacity:1}
+.give:hover{box-shadow:0 26px 50px -28px rgba(224,52,75,.45)}
+.give.featured{box-shadow:0 30px 60px -30px rgba(224,52,75,.6)}
+.give.featured::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:conic-gradient(from var(--gpa,0deg),transparent 0 70%,rgba(255,122,107,.9),rgba(246,183,60,.9),transparent 92%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+@media (prefers-reduced-motion:no-preference){.give.featured::after{animation:gpspin 6s linear infinite}}
+.gv-cta{min-height:48px;padding:0 26px;font-size:.98rem}
+.gv-btn{gap:.45rem;white-space:nowrap}
+.gv-arr{transition:transform .35s var(--ease)}
+.gv-btn:hover .gv-arr{transform:translateX(4px)}
+.gv-btn:active,.gv-cta:active{transform:scale(.97)}

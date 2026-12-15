@@ -196,7 +196,7 @@ document.querySelectorAll('.acc > a').forEach(a => a.addEventListener('click', e
 }));
 
 // Magnetic buttons: Donate and Volunteer lean toward the cursor (desktop only)
-if (fine) document.querySelectorAll('.venom, .btn-orbit, .beat').forEach(el => {
+if (fine) document.querySelectorAll('.venom, .btn-orbit, .beat, .gv-btn').forEach(el => {
   el.setAttribute('data-magnet', '');
   el.addEventListener('pointermove', e => {
     const r = el.getBoundingClientRect();
