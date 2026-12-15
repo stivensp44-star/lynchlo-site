@@ -1,0 +1,8 @@
+{
+  "name": "lynchlo-site",
+  "type": "client-site",
+  "stack": "static HTML/CSS/JS (studio-build starter)",
+  "deploy": "cloudflare-workers",
+  "plos": "https://github.com/stivensp44-star/plo-skills",
+  "gates": "Deploy gate reads .plos/gates.json (git-ignored). See the plos-build skill."
+}
