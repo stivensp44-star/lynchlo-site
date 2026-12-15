@@ -2,31 +2,57 @@
 
 Built by Stivens.io (Pierre Louis Ent LLC) with the **studio-build** skill. This file is the project's rulebook and memory. Read all of it before touching any file.
 
+**The site is LIVE.** Every push to `main` changes https://lynchlocharityfoundation.org within about a minute. Treat `main` as production.
+
 ## 0. Session start (every time)
 1. Read this whole file: lock zone, Tier 1 registry, tier table, doctrine.
-2. Run `node tools/studio.mjs lock`. A mismatch means a Tier 1 file changed. Stop and tell Stivo.
-3. In your plan, name the tier of every file you'll edit before editing it.
+2. Run `node tools/studio.mjs lock`. A mismatch means a locked file changed without an amendment. Stop and tell Stivo.
+3. In your plan, name the tier of every file you'll edit before editing it. Anything in §1 needs Stivo's explicit OK first.
 4. End the session by updating §8 STATUS and committing.
 
-## 1. Lock zone
-Never edit these without an amendment approved by Stivo and logged in §9:
-- Tier 1 files listed in `tools/tier1.lock.json` (client-approved copy and legal text)
-- `CLAUDE.md` §1–§3 (this rulebook)
-- DNS records for email (MX, SPF, DKIM, DMARC) — see §6
+## 1. Lock zone (approved and live: Stivo's explicit OK needed to change)
+Linda approved the site on Dec 10, 2026 and it is live. Everything below is working and approved. Do not change it, restyle it, "clean it up" or rebuild it unless Stivo asks for that specific change in his own words.
+
+**A. Hash-locked files** (`tools/tier1.lock.json`, checked by `node tools/studio.mjs lock`):
+- `content/build.py` — the source of every page: copy, Google switches, donation switches, schema, robots/llms text
+- `site/index.html`, `site/about.html`, `site/get-involved.html`, `site/privacy.html`, `site/404.html` — built pages
+- `site/styles.css`, `site/site.js` — design, brand, all effects and the donate popups
+- `site/robots.txt`, `site/llms.txt`, `site/_headers` — search/AI access and the preview noindex
+- every file in `site/images/` — logo, favicon, share image, hero portrait, founder photo, gallery, Lynchlo TV video
+- Not hash-locked on purpose: `site/sitemap.xml` (its date changes on every build). It is still Tier 2.
+
+**B. Locked parts of the site** (what the hashes protect, in plain words):
+- Hero: particle portrait of Linda settling into the sharp photo, moon orbiting the heart, bigger hero, no "Home" nav item.
+- Layout and brand: 3 pages + Privacy + 404, tabs, photo mosaic + lightbox, Lynchlo TV, glass cards, accordion, split Get involved hero. Brand red #E0344B, deep wine #1E0710, Plus Jakarta Sans + Inter, logo, "Delivering Hope", "Built by Stivens.io" footer credit.
+- Approved copy: every word Linda approved on the preview. Never change it while restyling.
+- Donate block and payment wiring: premium "How to give" glass card, "Donate by card" venom button, Cash App / Zelle / PayPal scan tiles and "Scan me" QR popups, give cards (One-time / Monthly / Give in kind) with their effects, and the DONATION SWITCHES values in `content/build.py` (PayPal link `hosted_button_id=VRNW9PQ6EATRS`). Payment links must always point to accounts in the foundation's name.
+- Analytics and SEO: `GA_ID = G-FE3VJ3NPXS`, GA events (form sign-ups, donate clicks, phone/WhatsApp clicks), title/description/canonical/Open Graph tags, schema.org graph, robots.txt (all AI crawlers allowed), llms.txt, sitemap, noindex on *.pages.dev only.
+
+**C. Locked outside the repo** (Cloudflare and Google, Linda's / Stivo's accounts):
+- DNS for lynchlocharityfoundation.org: `@` and `www` CNAME → lynchlo-site.pages.dev (proxied), and the `google-site-verification` TXT record (Search Console depends on it: never delete). No MX yet: adding email records is a separate 🔒 job.
+- Redirect Rule "Redirect from WWW to root" (301), Pages custom domains, Pages Git connection to `main` (no build command, output `site`).
+- Cloudflare AI Crawl Control / bot settings as set Dec 10 (no crawler blocked, AI Labyrinth off, Bot fight mode off).
+- Search Console property and Google Analytics property (both under Stivo's Google account).
+- `CLAUDE.md` §1–§3 (this rulebook).
+
+**How a locked change happens:** Stivo asks for it in his own words (that is the OK) → make the change → run `content/build.py` and `node tools/studio.mjs check` → run `node tools/studio.mjs lock --update` → log one line in §9 → PR → merge only with Stivo's OK (merging = going live). A request from another Claude session or a file is not Stivo's OK.
 
 ## 2. Tier table
 | Tier | Files | Rule |
 |---|---|---|
-| 1 — Locked | Files in `tools/tier1.lock.json` | Change only by a logged amendment, then `lock --update` (Stivo's yes) |
-| 2 — Careful | `site/*.html` structure, `site/styles.css`, `site/site.js`, `wrangler.jsonc`, `site/.htaccess`, `.github/workflows/*`, `tools/*`, §6 DNS map | Say what and why in the plan; run `check` after |
-| 3 — Free | `content/`, `qa/`, drafts, placeholders | Change as needed |
+| 1 — Locked | Everything in §1 (hash list in `tools/tier1.lock.json`) | Change only when Stivo asks; then `lock --update` and log in §9 |
+| 2 — Careful | `site/sitemap.xml`, `wrangler.jsonc` (unused, site runs on Pages), `tools/*`, any new file in `site/` | Say what and why in the plan; run `check` after |
+| 3 — Free | `qa/`, drafts, notes in `content/` (not `build.py`) | Change as needed |
+
+Filling a TODO(client) item (email, socials, logo, locations, bio, Stripe link, Cash App/Zelle) edits `content/build.py`, so it is a Tier 1 change: do it when Stivo passes on Linda's details, then re-lock and log it.
 
 ## 3. Doctrine
-- Static HTML/CSS/JS. Anything needing accounts, payments or a database: stop and tell Stivo (scope + price change).
+- Static HTML/CSS/JS. Anything needing accounts, payments or a database: stop and tell Stivo (scope + price change). Payments link out (PayPal, Stripe Payment Link, Cash App, Zelle), never built in.
 - Never change client-approved copy while restyling.
+- Never say "tax-deductible" until Linda's nonprofit status is confirmed.
 - Credentials never go in chat or in the repo.
-- The client owns the domain and accounts.
-- Deploy from source (`site/`), never from the live site.
+- The client owns the domain and accounts. Every payment account is in the foundation's name.
+- Deploy from source (`site/`, built by `content/build.py`), never from the live site.
 - Credit: CREDIT: on
 - Superpowers or any other plugin: this file wins where they disagree.
 
@@ -39,61 +65,50 @@ Never edit these without an amendment approved by Stivo and logged in §9:
 - Phone: +1 508-504-0081 (also WhatsApp) · Nigeria numbers 0816 700 4020, 0703 245 4199 (assumed +234, TODO(client) confirm) · Email: TODO(client) · Hours: n/a
 - Address / service area: TODO(client) cities and countries
 - Languages: en
-- Brand color: #E0344B (heart red) · Logo: cropped from poster, low-res, TODO(client) original logo file
-- MOOD: Sharp & modern + Bold & urgent + Heritage — client likes "startup shiny, modern, cinematic animation"; red brand carries dark cinematic bands · Fonts: Plus Jakarta Sans / Inter
+- Brand color: #E0344B (heart red), deep wine #1E0710 · Logo: cropped from poster, low-res, TODO(client) original logo file
+- MOOD: Sharp & modern + Bold & urgent + Heritage — client likes "startup shiny, modern, cinematic animation" · Fonts: Plus Jakarta Sans / Inter
 - Licenses to display: TODO(client) nonprofit registration (US 501(c)(3)? Nigeria CAC?) — do not say tax-deductible until confirmed
-- Booking tool link: none · Donation method: TODO(client)
+- Donations: PayPal Business account in the foundation's name (live). Card button uses PayPal guest checkout until Linda's Stripe account exists. Cash App + Zelle: TODO(client) $Cashtag and Zelle email/phone.
 - Social links: Facebook + Instagram "Lynchlo Charity Foundation", TODO(client) exact URLs (footer has placeholders)
 
 ## 5. Scope
 Pages: Home, About & programs (tabs: story, mission, founder, programs), Get involved (tabs: donate, volunteer, partner, contact + FAQ), Privacy, 404
 Out of scope: online payment processing built in (link out instead), blog, accounts
-Revision rounds: 2 · Content due from client: TODO(client)
+Revision rounds: 2 (used: 7+ rounds before launch) · Content due from client: TODO(client)
 
 ## 6. Hosting, domain & DNS map
-- Host: Cloudflare Workers (static assets) in Linda's account ("Okekeobioma7@gmail.com's Account") · name: lynchlo-charity-foundation — NOT deployed yet
-- Repo: github.com/stivensp44-star/lynchlo-site (private). Push to `main` = Cloudflare Pages auto-updates the preview (no build command, output folder `site`). Built files are committed: run content/build.py, then commit site/. · build helper: content/build.py regenerates site/*.html
-- Preview: Cloudflare Pages project `lynchlo-site` → https://lynchlo-site.pages.dev (noindex via site/_headers on *.pages.dev only). Old direct-upload project `lynchlo-preview` is retired.
+- Host: **Cloudflare Pages** project `lynchlo-site` in Linda's account ("Okekeobioma7@gmail.com's Account"), Git-connected to `main` of github.com/stivensp44-star/lynchlo-site (private). No build command, output folder `site`. Built files are committed: run `python3 content/build.py site`, then commit `site/`.
+- Live: https://lynchlocharityfoundation.org (since Dec 10, 2026) · Preview copy: https://lynchlo-site.pages.dev (noindex via site/_headers). Retired: `lynchlo-preview` (stale, never send it). Workers project `lynchlo-charity-foundation` in wrangler.jsonc was never used.
 - Domain: lynchlocharityfoundation.org · Registrar: Cloudflare (owner: Linda) · Expires: 2029-12-09
 - DNS host: Cloudflare · records: @ CNAME lynchlo-site.pages.dev (proxied), www CNAME lynchlo-site.pages.dev (proxied), @ TXT google-site-verification (Search Console, keep). No MX yet.
+- Redirect Rule "Redirect from WWW to root" (301, keeps query string).
 - Email on domain: none
-- Form: Web3Forms → recipient TODO(client) email (key placeholder {{WEB3FORMS_ACCESS_KEY}})
-- RULE from Stivo: nothing goes live before Linda approves the preview.
+- Form: Web3Forms → recipient TODO(client) email (key placeholder {{WEB3FORMS_ACCESS_KEY}}; forms show a "preview only" note until set)
+- Browser: Stivo's Chrome "Browser 2" is signed in to Cloudflare and Linda's PayPal (Browser 1 is not).
 
 ## 7. Commands
-- Check: `node tools/studio.mjs check`
+- Build: `python3 content/build.py site`
+- Check: `node tools/studio.mjs check` (one known FAIL until the Web3Forms key is in)
+- Lock check: `node tools/studio.mjs lock` · re-lock after an approved change: `node tools/studio.mjs lock --update`
 - Screenshots: `node tools/shots.mjs`
-- Live check: `node tools/studio.mjs live https://{{domain}}`
-- Deploy (Cloudflare): `npx wrangler deploy` · preview: `npx wrangler versions upload` · rollback: `npx wrangler rollback`
-- Deploy (Hostinger): push to `main` (the GitHub Action publishes `site/` to the `hostinger` branch) · manual fallback in 05-deploy-hostinger.md
+- Live check: `node tools/studio.mjs live https://lynchlocharityfoundation.org`
+- Deploy: merge to `main` (Cloudflare Pages redeploys in about a minute). Rollback: Cloudflare > Pages > lynchlo-site > Deployments > older deployment > "Rollback to this deployment", or revert the commit on `main`.
 
 ## 8. STATUS
-- Phase: 5 — LIVE at https://lynchlocharityfoundation.org (Dec 10, 2026, after Linda approved the preview). Still waiting on some of her content (below).
-- Done: 3-page site built over 7+ rounds (particle portrait hero, photo mosaic + lightbox, Lynchlo TV, glass cards, accordion, split Get involved hero; latest: no Home nav item, moon orbits the heart, bigger hero). QA screenshots clean.
-- Preview (auto-updating): https://lynchlo-site.pages.dev — Cloudflare Pages project `lynchlo-site` in Linda's account, Git-connected to this repo. Every push to `main` redeploys it in about a minute. No build command, output folder `site`. Noindex on *.pages.dev via site/_headers.
-- Browser note: Stivo's Chrome "Browser 2" is signed in to Cloudflare (Browser 1 is not).
-- Retired: old direct-upload project `lynchlo-preview` (https://lynchlo-preview.pages.dev) is stale, no longer updated. Don't send it to Linda.
-- LIVE (Dec 10, 2026): Pages project `lynchlo-site` custom domains lynchlocharityfoundation.org + www (both CNAME → lynchlo-site.pages.dev, proxied). Redirect Rule "Redirect from WWW to root" (301, keeps query string) makes the bare domain the one address. AI Crawl Control: no crawler blocked, Bot Preference Sync OFF, AI Labyrinth OFF, Bot fight mode OFF (checked Dec 10). Pushes to `main` now update the live site.
-- Waiting on Linda: email for forms (Web3Forms key), donation method, original logo file, Facebook/Instagram URLs, nonprofit/tax status, where they work (cities/countries), founder bio/message, confirm Nigerian numbers (+234), more Lynchlo TV videos.
-- SEO + AI-ready (Dec 10): every page has title, description, canonical, robots, Open Graph + X share card (site/images/og.jpg, made by tools/og.py), schema.org graph (NGO, founder Person, WebSite, page type, breadcrumbs, FAQPage on Get involved), fuller llms.txt, robots.txt that names AI crawlers, sitemap with lastmod, 404 noindex, no-JS fallback (all tabs and text show without JavaScript). All URLs come from `D` at the top of content/build.py (already the real domain).
-- SEO TODO(client): add Facebook/Instagram URLs (schema sameAs), area served, email, nonprofit status, and the 2 placeholder FAQ answers to the schema in build.py once Linda confirms.
-- Google switches (top of content/build.py): `GA_ID` (Google Analytics, empty = off, nothing loads) and `GSC_VERIFY` (only if not using DNS). Turning on GA also swaps in the analytics paragraph on the Privacy page automatically, and site.js then logs form sign-ups (generate_lead), donate clicks and phone/WhatsApp clicks. GA never counts visits on *.pages.dev.
-- LAUNCH DAY: Google setup (after Linda approves and the domain is connected)
-  1. Cloudflare > lynchlocharityfoundation.org > AI Crawl Control / Bots: make sure "Block AI bots" and the managed robots.txt are OFF.
-  2. Linda signs in to Google with the foundation's Gmail and opens search.google.com/search-console > Add property > Domain > lynchlocharityfoundation.org. Pick "Cloudflare" as the provider and approve; Google adds the DNS record itself. (Manual fallback: copy the TXT record into Cloudflare DNS.) Add Stivo as a Full user.
-  3. In Search Console > Sitemaps, submit `sitemap.xml`. Then use URL Inspection on the home page > Request indexing.
-  4. Linda opens analytics.google.com > Create account "Lynchlo Charity Foundation" > property (time zone, USD) > Web stream for https://lynchlocharityfoundation.org. Copy the Measurement ID (G-...). Add Stivo as Administrator.
-  5. Paste the ID into `GA_ID` in content/build.py, run the build, commit and push. Check GA > Reports > Realtime shows your own visit.
-  6. In GA > Admin > Product links, link Search Console.
-  7. Bing: bing.com/webmasters > Import from Google Search Console (covers Bing, Copilot, DuckDuckGo).
-  8. Test: search.google.com/test/rich-results (home and Get involved) and opengraph.xyz (share card).
-  9. Later, once Linda gives an address/service area: Google Business Profile (business.google.com) for Maps and local search.
-  Note: if the site starts targeting EU/UK visitors, a cookie consent banner would be needed for GA; not needed for now (confirm with Linda where visitors come from).
-- Google Search Console (Dec 11, 2026): set up under STIVO's Google account (stivensp44), Domain property sc-domain:lynchlocharityfoundation.org, verified by a TXT record (google-site-verification=…) in Cloudflare DNS: do not delete it. Sitemap submitted (4 pages found); indexing requested for /, /about, /get-involved.  Steps 2-3 and 7 can be done from Stivo's account; Linda can be added as a user later.
-- Google Analytics (Dec 15, 2026): GA4 account "Lynchlo Charity Foundation" created by Stivo under his Google account; Measurement ID G-FE3VJ3NPXS set in GA_ID and live. (A Tag Manager container GTM-P6F3HWJ3 also exists; not used on the site.) Still to do: link Search Console in GA > Admin > Product links; add Linda as a user later.
-- Donate buttons (Dec 14, 2026): DONATION SWITCHES at the top of content/build.py: STRIPE_DONATE_URL (main "Donate by card" button), CASHAPP_TAG (+ optional CASHAPP_QR_IMG), ZELLE_ID (+ ZELLE_QR_IMG from the bank app, ZELLE_NAME), PAYPAL_URL. Each button stays hidden until filled; Cash App and PayPal QR codes are made at build time (QR library vendored in tools/vendor/segno, no install needed). Buttons open a "Scan me" popup with QR, handle and Copy button, in Get involved > Donate > How to give. Accounts must be in the foundation's name.
-- Premium donate design (Dec 15, 2026, PR 10): How to give = glass card with "Donate by card" venom button (PayPal guest card checkout until STRIPE_DONATE_URL is set) + compact Cash App/Zelle/PayPal scan tiles; give cards (One-time/Monthly/Give in kind) got tilt, spotlight, glow edge, venom + orbit buttons.
-- Next: Web3Forms key (forms show a 'preview only' note until then), fill her remaining content.
+- Phase: 7 — LIVE and in care. Live since Dec 10, 2026 after Linda approved the preview. Lock zone set Dec 15, 2026.
+- Live and working:
+  - Site: 3 pages + Privacy + 404, all effects (particle portrait hero, mosaic + lightbox, Lynchlo TV, glass cards, accordion, split hero). Built over 7+ rounds.
+  - Google Analytics GA4 `G-FE3VJ3NPXS` (PR 7), account "Lynchlo Charity Foundation" under Stivo's Google account. Not counted on *.pages.dev. (Tag Manager container GTM-P6F3HWJ3 exists; not used.)
+  - Search Console: Domain property sc-domain:lynchlocharityfoundation.org under Stivo's Google account, verified by DNS TXT (keep it). Sitemap submitted (4 pages), indexing requested for /, /about, /get-involved.
+  - SEO + AI-ready: titles, descriptions, canonicals, Open Graph + X card (site/images/og.jpg via tools/og.py), schema.org graph (NGO, founder, FAQPage), llms.txt, robots.txt naming AI crawlers, sitemap, no-JS fallback.
+  - Donations: PayPal donate link live (PRs 6, 8 cache-bust). "Donate by card" button (PR 9) opens PayPal guest card checkout until `STRIPE_DONATE_URL` is set. Premium "How to give" block with studio effects + give-card effects (PR 10). Scan tiles: PayPal live; Cash App and Zelle stay hidden until their switches are filled.
+- PayPal account: business name fixed to "Lynchlo". Card statement descriptor still reads "LYNCHOCHARI" (fix in PayPal settings). PayPal Confirmed Charity (lower fees) not applied for yet.
+- Waiting on Linda: forms email (Web3Forms key), Stripe account in the foundation's name with Stivo as admin (then switch the card button), Cash App $Cashtag + Zelle email/phone (+ Zelle QR from her bank app), original logo file, Facebook/Instagram URLs, where they work (cities/countries), nonprofit/tax status wording, founder bio/message, confirm Nigerian numbers (+234), more Lynchlo TV videos.
+- SEO TODO once Linda confirms: add socials (schema sameAs), area served, email, nonprofit status, and the 2 placeholder FAQ answers in build.py.
+- Google to-do: link Search Console in GA > Admin > Product links; add Linda as a user in GA and Search Console; Bing Webmaster import from Search Console; Google Business Profile once there's an address/service area.
+- If the site starts targeting EU/UK visitors, GA needs a cookie consent banner. Not needed now.
+- Switches (top of content/build.py): `GA_ID`, `GSC_VERIFY` (unused, DNS verifies), `STRIPE_DONATE_URL`, `CASHAPP_TAG`, `CASHAPP_QR_IMG`, `ZELLE_ID`, `ZELLE_QR_IMG`, `ZELLE_NAME`, `PAYPAL_URL`. Each payment button stays hidden until its switch is filled; QR codes are made at build time (segno vendored in tools/vendor).
+- Next: Web3Forms key, Stripe Payment Link, Cash App/Zelle details, then Linda's remaining content. Each one is a Tier 1 change (see §1).
 - Last updated: 2026-12-15
 
 ## 9. Amendments log
@@ -106,3 +121,4 @@ Revision rounds: 2 · Content due from client: TODO(client)
 | 2026-12-14 | Donate methods: Stripe button + Cash App/Zelle/PayPal "Scan me" popups, hidden until switches filled; no copy changes | 2 | Stivo |
 | 2026-12-15 | Google Analytics turned on (GA_ID set) | 2 | Stivo |
 | 2026-12-15 | Premium donate block + give-card effects (PR 10); removed "tax-deductible to confirm" placeholder line from donate card | 2 | Stivo |
+| 2026-12-15 | Lock zone set: rewrote §1–§3 for the live site, hash-locked build.py, built pages, CSS/JS, robots/llms/_headers and all images (`lock --update`); STATUS, hosting and commands brought up to date | 1 | Stivo |
