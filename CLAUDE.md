@@ -89,10 +89,11 @@ Revision rounds: 2 · Content due from client: TODO(client)
   8. Test: search.google.com/test/rich-results (home and Get involved) and opengraph.xyz (share card).
   9. Later, once Linda gives an address/service area: Google Business Profile (business.google.com) for Maps and local search.
   Note: if the site starts targeting EU/UK visitors, a cookie consent banner would be needed for GA; not needed for now (confirm with Linda where visitors come from).
-- Google Search Console (Dec 11, 2026): set up under STIVO's Google account (stivensp44), Domain property sc-domain:lynchlocharityfoundation.org, verified by a TXT record (google-site-verification=…) in Cloudflare DNS: do not delete it. Sitemap submitted (4 pages found); indexing requested for /, /about, /get-involved. Google Analytics skipped for now (GA_ID stays empty); visitor stats come from Cloudflare. Steps 2-3 and 7 can be done from Stivo's account; Linda can be added as a user later.
+- Google Search Console (Dec 11, 2026): set up under STIVO's Google account (stivensp44), Domain property sc-domain:lynchlocharityfoundation.org, verified by a TXT record (google-site-verification=…) in Cloudflare DNS: do not delete it. Sitemap submitted (4 pages found); indexing requested for /, /about, /get-involved.  Steps 2-3 and 7 can be done from Stivo's account; Linda can be added as a user later.
+- Google Analytics (Dec 15, 2026): GA4 account "Lynchlo Charity Foundation" created by Stivo under his Google account; Measurement ID G-FE3VJ3NPXS set in GA_ID and live. (A Tag Manager container GTM-P6F3HWJ3 also exists; not used on the site.) Still to do: link Search Console in GA > Admin > Product links; add Linda as a user later.
 - Donate buttons (Dec 14, 2026): DONATION SWITCHES at the top of content/build.py: STRIPE_DONATE_URL (main "Donate by card" button), CASHAPP_TAG (+ optional CASHAPP_QR_IMG), ZELLE_ID (+ ZELLE_QR_IMG from the bank app, ZELLE_NAME), PAYPAL_URL. Each button stays hidden until filled; Cash App and PayPal QR codes are made at build time (QR library vendored in tools/vendor/segno, no install needed). Buttons open a "Scan me" popup with QR, handle and Copy button, in Get involved > Donate > How to give. Accounts must be in the foundation's name.
 - Next: Web3Forms key (forms show a 'preview only' note until then), fill her remaining content.
-- Last updated: 2026-12-14
+- Last updated: 2026-12-15
 
 ## 9. Amendments log
 | Date | Change | Tier | Approved by |
@@ -102,3 +103,4 @@ Revision rounds: 2 · Content due from client: TODO(client)
 | 2026-12-10 | Went live: custom domain + www→root redirect on Linda's approval | 2 | Stivo |
 | 2026-12-10 | SEO + AI visibility pass (head tags, schema, robots, llms.txt, share image); no copy or design changes | 2 | Stivo |
 | 2026-12-14 | Donate methods: Stripe button + Cash App/Zelle/PayPal "Scan me" popups, hidden until switches filled; no copy changes | 2 | Stivo |
+| 2026-12-15 | Google Analytics turned on (GA_ID set) | 2 | Stivo |

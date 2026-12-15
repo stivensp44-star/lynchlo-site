@@ -3,7 +3,7 @@ OUT=sys.argv[1]
 D="https://lynchlocharityfoundation.org"
 # ---- GOOGLE SWITCHES (launch day) ----
 # Google Analytics: paste Linda's GA4 Measurement ID (looks like G-ABC123XYZ), then rebuild. Empty = no analytics, nothing loads.
-GA_ID=""
+GA_ID="G-FE3VJ3NPXS"
 # Search Console: only if NOT verifying by Cloudflare DNS. Paste the content="..." value of Google's HTML-tag method.
 GSC_VERIFY=""
 # ---- DONATION SWITCHES ----
