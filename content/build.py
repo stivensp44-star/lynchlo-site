@@ -6,6 +6,17 @@ D="https://lynchlocharityfoundation.org"
 GA_ID="G-FE3VJ3NPXS"
 # Search Console: only if NOT verifying by Cloudflare DNS. Paste the content="..." value of Google's HTML-tag method.
 GSC_VERIFY=""
+# ---- DONATION SWITCHES ----
+# Each payment button stays HIDDEN until its value below is filled in, then run the build. Safe to leave empty.
+# Every account must be in the FOUNDATION's name (Lynchlo Charity Foundation), never a personal account.
+STRIPE_DONATE_URL=""   # Main method. Stripe Payment Link, e.g. "https://donate.stripe.com/xxxx". Shows a big "Donate by card" button.
+CASHAPP_TAG=""         # Cash App $Cashtag, e.g. "$LynchloFoundation". The "Scan me" QR is made automatically.
+CASHAPP_QR_IMG=""      # Optional: QR picture saved from the Cash App, copied into site/images/ (e.g. "/images/qr-cashapp.png"). Used instead of the automatic QR.
+ZELLE_ID=""            # Email or US mobile number enrolled in Zelle, e.g. "donate@lynchlocharityfoundation.org".
+ZELLE_QR_IMG=""        # Zelle QR picture from the foundation's bank app (Zelle > Receive > QR code), copied into site/images/ (e.g. "/images/qr-zelle.png").
+                       # Zelle QRs can only come from the bank app. Without one, the Zelle popup shows the email/phone with a Copy button.
+ZELLE_NAME="Lynchlo Charity Foundation"  # Name donors should see in their bank app before they send.
+PAYPAL_URL="https://www.paypal.com/donate/?hosted_button_id=VRNW9PQ6EATRS"          # PayPal donate link or paypal.me link, e.g. "https://www.paypal.com/donate/?hosted_button_id=XXXX". QR made automatically.
 PHONE_SVG='<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>'
 def ic(p): return f'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{p}</svg>'
 I_ECON=ic('<path d="M3 20h18"/><path d="M6 16v-5M11 16V8M16 16v-3M21 16V5"/>')
@@ -51,7 +62,7 @@ def head(title,desc,path,schema="",noindex=False,img="/images/og.jpg",alt="Lynch
 <meta name="author" content="Lynchlo Charity Foundation">
 <meta name="theme-color" content="#1E0710">
 <link rel="apple-touch-icon" href="/images/logo.png">
-<noscript><style>.reveal,.hero .lead,.hero .actions,.heart-logo,.portrait img,.logo-badge,.heart-stage .hint{{opacity:1!important;transform:none!important}}.panel[hidden]{{display:block!important}}.tabbar{{display:none!important}}</style></noscript>
+<noscript><style>.reveal,.hero .lead,.hero .actions,.heart-logo,.portrait img,.logo-badge,.heart-stage .hint{{opacity:1!important;transform:none!important}}.panel[hidden]{{display:block!important}}.tabbar{{display:none!important}}.pay-modal{{display:block!important;position:static!important;margin:1rem 0!important}}.pay-x{{display:none}}</style></noscript>
 {ld}<link rel="icon" href="/images/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -342,6 +353,55 @@ about=head("About and programs | Lynchlo Charity Foundation","Our story, mission
 
 # ---------------- GET INVOLVED ----------------
 W3='<input type="hidden" name="access_key" value="{{WEB3FORMS_ACCESS_KEY}}"><input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">'
+# ---- donation buttons + "Scan me" popups (driven by the DONATION SWITCHES at the top) ----
+sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","tools","vendor"))
+import segno, html as _h
+HEART='<svg class="beat-heart" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path fill="currentColor" d="M12 21s-7.5-4.6-9.6-9.2C.9 8.4 3 4.5 6.7 4.5c2.1 0 3.5 1.1 4.3 2.4.8-1.3 2.2-2.4 4.3-2.4 3.7 0 5.8 3.9 4.3 7.3C19.5 16.4 12 21 12 21z"/></svg>'
+def qr_svg(data):
+    return segno.make(data,error="m").svg_inline(scale=1,border=0,dark="#1E0710",omitsize=True).replace('class="segno"','class="qr-svg" role="img" aria-label="QR code"')
+def qr_block(img,data,alt):
+    if img: return f'<img class="qr-img" src="{img}" alt="{alt}" width="240" height="240">'
+    return qr_svg(data) if data else ""
+def pay_methods():
+    m=[]
+    if CASHAPP_TAG:
+        tag="$"+CASHAPP_TAG.strip().lstrip("$")
+        m.append(dict(key="cashapp",name="Cash App",glyph="$",handle=tag,label="Cashtag",open_url=f"https://cash.app/{tag}",open_text="Open Cash App",
+            qr=qr_block(CASHAPP_QR_IMG,f"https://cash.app/{tag}","Cash App QR code for Lynchlo Charity Foundation"),
+            how=f"Open Cash App, tap the scan icon and point it at this code, or send to <b>{_h.escape(tag)}</b>."))
+    if ZELLE_ID:
+        kind="email" if "@" in ZELLE_ID else "number"
+        first="Open your bank app, choose Zelle and scan this code." if ZELLE_QR_IMG else f"Open your bank app, choose Zelle and send to the {kind} above."
+        m.append(dict(key="zelle",name="Zelle",glyph="Z",handle=ZELLE_ID.strip(),label="Send to",open_url="",open_text="",
+            qr=qr_block(ZELLE_QR_IMG,"","Zelle QR code for Lynchlo Charity Foundation"),
+            how=f"{first} Check that the name shows <b>{_h.escape(ZELLE_NAME)}</b> before you send."))
+    if PAYPAL_URL:
+        m.append(dict(key="paypal",name="PayPal",glyph="P",handle="",label="",open_url=PAYPAL_URL.strip(),open_text="Open PayPal",
+            qr=qr_block("",PAYPAL_URL.strip(),"PayPal QR code for Lynchlo Charity Foundation"),
+            how="Scan with your phone camera to give through PayPal, or use the button below."))
+    return m
+def pay_modal(x):
+    k=x["key"]
+    copy=f'<div class="pay-handle"><span>{x["label"]}</span><b>{_h.escape(x["handle"])}</b><button type="button" class="pay-copy" data-copy="{_h.escape(x["handle"])}">Copy</button></div>' if x["handle"] else ""
+    opn=f'<a class="btn btn-primary btn-sm pay-open" href="{_h.escape(x["open_url"])}" target="_blank" rel="noopener" data-pay="{k}">{x["open_text"]}</a>' if x["open_url"] else ""
+    scan=f'<div class="pay-scan"><span class="scan-me">Scan me</span><div class="qr-frame">{x["qr"]}<i class="scan-line" aria-hidden="true"></i></div></div>' if x["qr"] else ""
+    return (f'<dialog class="pay-modal pm-{k}" id="pay-{k}" aria-labelledby="pay-{k}-t"><div class="pay-card">'
+        f'<button type="button" class="pay-x" aria-label="Close">&times;</button>'
+        f'<div class="pay-top"><span class="pay-glyph" aria-hidden="true">{x["glyph"]}</span><div><p class="pay-kicker">Give with</p><h3 id="pay-{k}-t">{x["name"]}</h3></div></div>'
+        f'{scan}{copy}<p class="pay-how">{x["how"]}</p>{opn}'
+        f'<p class="pay-note">Every gift goes to Lynchlo Charity Foundation. Thank you for delivering hope.</p></div></dialog>')
+def how_to_give():
+    ms=pay_methods(); out=""
+    if STRIPE_DONATE_URL:
+        out+=f'<div class="pay-main"><a class="btn btn-primary beat" href="{_h.escape(STRIPE_DONATE_URL.strip())}" target="_blank" rel="noopener" data-pay="stripe">{HEART}Donate by card</a><span>Card, Apple Pay or Google Pay. Secure checkout by Stripe.</span></div>'
+    if ms:
+        out+=f'<p class="pay-or">{"Or scan and send from your phone" if STRIPE_DONATE_URL else "Scan and send from your phone"}</p><div class="pay-grid">'
+        out+="".join(f'<a class="pay-btn pb-{x["key"]}" href="#pay-{x["key"]}" data-pay-open="pay-{x["key"]}"><span class="pay-glyph" aria-hidden="true">{x["glyph"]}</span><span class="pay-txt"><b>{x["name"]}</b><small>Tap for QR code</small></span></a>' for x in ms)
+        out+="</div>"+"".join(pay_modal(x) for x in ms)
+    if not out:
+        out='<p><span class="ph">Secure donation link coming soon (PayPal, Zelle, Stripe or bank transfer, to confirm with Linda).</span></p>'
+    return out
+PAY_ON=bool(STRIPE_DONATE_URL or pay_methods())
 def give(title,body,btn,feat=False):
     return f'<div class="give{" featured" if feat else ""}"><h3>{title}</h3><p>{body}</p><a class="btn {"btn-primary" if feat else "btn-dark"} btn-sm" href="#donate-how">{btn}</a></div>'
 inv=head("Donate, volunteer or partner | Lynchlo Charity Foundation","Give, volunteer or partner with Lynchlo Charity Foundation and help underserved families build a brighter future. Contact us today.","/get-involved",schema=page("ContactPage","Donate, volunteer or partner","/get-involved","Give, volunteer or partner with Lynchlo Charity Foundation and help underserved families build a brighter future.",[FAQ_LD]))+header("inv")+f'''
@@ -359,8 +419,8 @@ inv=head("Donate, volunteer or partner | Lynchlo Charity Foundation","Give, volu
   {give("Give in kind","Donate school supplies, clothing or skills. Tell us what you can offer.","Offer a gift")}
 </div>
 <div id="donate-how" class="quote-card">{glows()}<h3>How to give</h3>
-  <p><span class="ph">Secure donation link coming soon (PayPal, Zelle, Stripe or bank transfer, to confirm with Linda).</span></p>
-  <p>In the meantime, call or WhatsApp us at <a href="tel:+15085040081" style="color:#fff">+1 508-504-0081</a> and we’ll help you give.</p>
+  {how_to_give()}
+  <p>{"Prefer to talk first? Call" if PAY_ON else "In the meantime, call"} or WhatsApp us at <a href="tel:+15085040081" style="color:#fff">+1 508-504-0081</a> and we’ll help you give.</p>
   <p style="font-size:.95rem"><span class="ph">Tax-deductible status to confirm before launch.</span></p>
 </div>''')+panel("volunteer",False,f'''
 <div class="two-col">
