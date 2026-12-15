@@ -1,8 +1,8 @@
 {
   "note": "Tier 1 registry — update only with Stivo's approval and a CLAUDE.md amendment",
   "files": {
-    "content/build.py": "722e4ee02ee1a3c8171631934ebe72c1e339d2e92cc72894391af7f668c02871",
-    "site/index.html": "5c7d3ef330ce34d453fb1da7595084e1ec832c805c84e5370938c48dcc57983a",
+    "content/build.py": "2fcedcb414f397b2ae42e607c39b389cbad92510ba974883810415ddc192ee65",
+    "site/index.html": "adad4ec2ded34f480a0f1db903b96c850ced9a446bb8a907ec40daaf9c15a4d0",
     "site/about.html": "632f5c71dfcf6f121d52df4dbc30fa4cac06757bd6e317c44174fb752c66a98b",
     "site/get-involved.html": "e873998dd1883f4f7df48f6c0262e1609fe376f3f758cab49d8db8833f8334eb",
     "site/privacy.html": "f6658de3de79f4f9e3791d61b3b1cacf0746ef44962bddde8ffc72d3c31942fe",
