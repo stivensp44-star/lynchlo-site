@@ -9,7 +9,7 @@ GSC_VERIFY=""
 # ---- DONATION SWITCHES ----
 # Each payment button stays HIDDEN until its value below is filled in, then run the build. Safe to leave empty.
 # Every account must be in the FOUNDATION's name (Lynchlo Charity Foundation), never a personal account.
-STRIPE_DONATE_URL=""   # Main method. Stripe Payment Link, e.g. "https://donate.stripe.com/xxxx". Shows a big "Donate by card" button.
+STRIPE_DONATE_URL=""   # Main method (until set, "Donate by card" uses the PayPal page, which takes cards without a PayPal account). Stripe Payment Link, e.g. "https://donate.stripe.com/xxxx". Shows a big "Donate by card" button.
 CASHAPP_TAG=""         # Cash App $Cashtag, e.g. "$LynchloFoundation". The "Scan me" QR is made automatically.
 CASHAPP_QR_IMG=""      # Optional: QR picture saved from the Cash App, copied into site/images/ (e.g. "/images/qr-cashapp.png"). Used instead of the automatic QR.
 ZELLE_ID=""            # Email or US mobile number enrolled in Zelle, e.g. "donate@lynchlocharityfoundation.org".
@@ -394,10 +394,11 @@ def pay_modal(x):
         f'<p class="pay-note">Every gift goes to Lynchlo Charity Foundation. Thank you for delivering hope.</p></div></dialog>')
 def how_to_give():
     ms=pay_methods(); out=""
-    if STRIPE_DONATE_URL:
-        out+=f'<div class="pay-main"><a class="btn btn-primary beat" href="{_h.escape(STRIPE_DONATE_URL.strip())}" target="_blank" rel="noopener" data-pay="stripe">{HEART}Donate by card</a><span>Card, Apple Pay or Google Pay. Secure checkout by Stripe.</span></div>'
+    card_url,card_by,card_key=(STRIPE_DONATE_URL,"Card, Apple Pay or Google Pay. Secure checkout by Stripe.","stripe") if STRIPE_DONATE_URL else (PAYPAL_URL,"Debit or credit card, no PayPal account needed. Secure checkout by PayPal.","paypal-card")
+    if card_url:
+        out+=f'<div class="pay-main"><a class="btn btn-primary beat" href="{_h.escape(card_url.strip())}" target="_blank" rel="noopener" data-pay="{card_key}">{HEART}Donate by card</a><span>{card_by}</span></div>'
     if ms:
-        out+=f'<p class="pay-or">{"Or scan and send from your phone" if STRIPE_DONATE_URL else "Scan and send from your phone"}</p><div class="pay-grid">'
+        out+=f'<p class="pay-or">{"Or scan and send from your phone" if card_url else "Scan and send from your phone"}</p><div class="pay-grid">'
         out+="".join(f'<a class="pay-btn pb-{x["key"]}" href="#pay-{x["key"]}" data-pay-open="pay-{x["key"]}"><span class="pay-glyph" aria-hidden="true">{x["glyph"]}</span><span class="pay-txt"><b>{x["name"]}</b><small>Tap for QR code</small></span></a>' for x in ms)
         out+="</div>"+"".join(pay_modal(x) for x in ms)
     if not out:
