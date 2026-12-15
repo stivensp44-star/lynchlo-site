@@ -1,4 +1,4 @@
-import sys,os
+import sys,os,hashlib
 OUT=sys.argv[1]
 D="https://lynchlocharityfoundation.org"
 # ---- GOOGLE SWITCHES (launch day) ----
@@ -26,6 +26,8 @@ I_MAIL=ic('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-
 I_PIN=ic('<path d="M12 21s-7-6.5-7-12a7 7 0 0 1 14 0c0 5.5-7 12-7 12z"/><circle cx="12" cy="9" r="2.5"/>')
 I_SOC=ic('<path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/>')
 
+_ROOT=os.path.join(os.path.dirname(os.path.abspath(__file__)),"..","site")
+def ver(f): return hashlib.md5(open(os.path.join(_ROOT,f),"rb").read()).hexdigest()[:8]
 def head(title,desc,path,schema="",noindex=False,img="/images/og.jpg",alt="Lynchlo Charity Foundation volunteers delivering supplies to an elderly woman. Delivering Hope."):
     url=f"{D}{path}"
     robots='noindex, follow' if noindex else 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1'
@@ -67,7 +69,7 @@ def head(title,desc,path,schema="",noindex=False,img="/images/og.jpg",alt="Lynch
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css">
+<link rel="stylesheet" href="/styles.css?v={ver("styles.css")}">
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
@@ -137,7 +139,7 @@ FOOT=f'''</main>
     </div>
   </div>
 </footer>
-<script src="/site.js" defer></script>
+<script src="/site.js?v={ver("site.js")}" defer></script>
 </body>
 </html>
 '''
